@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Painel.IA — Fala quanto fez. O app pensa o resto.</title>
 <meta name="description" content="O gestor financeiro com IA para motoristas de aplicativo. Registre falando, veja quanto sobra, nunca mais atrase a semanal do carro.">
+<meta property="og:title" content="Painel.IA — Fala quanto fez. O app pensa o resto.">
+<meta property="og:description" content="Gestor financeiro com IA para motoristas e motoboys: registre falando, veja o lucro real e nunca atrase a semanal.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/static/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -225,6 +229,7 @@ footer{border-top:1px solid var(--line);padding:28px 22px;text-align:center;font
 @keyframes mesh2{0%{top:30%;right:-20%}100%{top:52%;right:-2%}}
 @keyframes mesh3{0%{bottom:-25%;left:20%}100%{bottom:-8%;left:38%}}
 @media(prefers-reduced-motion:reduce){.btn-am::after,.palavra-destaque,.road span{animation:none!important}}
+@media(max-width:560px){.comp-table th,.comp-table td{padding:10px 6px;font-size:11.5px}.comp-table th{font-size:10px;letter-spacing:.02em}}
 </style>
 
 <style id="design-2026-12-23">
@@ -284,9 +289,9 @@ body{font-size:16px;line-height:1.6}
         <h1>Fala quanto fez.<br><span class="am">O app pensa</span><br>o resto.</h1>
         <p>"Fiz 350 na Uber, paguei 90 de gasolina" — pronto, registrado. O Gestor com IA calcula seu lucro real, prioriza a semanal do carro e mostra quanto vai sobrar no bolso.</p>
         <div class="hero-ctas">
-          <a href="#" onclick="abrirModalPlano('fundador');return false;" class="btn btn-am btn-hero">Começar grátis agora</a>
+          <a href="#" onclick="abrirModalPlano('fundador');return false;" class="btn btn-am btn-hero">Começar com 24h grátis</a>
         </div>
-        <div class="hero-note">Sem cartão de crédito · funciona no navegador · seus dados são só seus</div>
+        <div class="hero-note">24h grátis, sem cartão de crédito · funciona no navegador · seus dados são só seus</div>
       </div>
       <div>
         <div class="phone">
@@ -373,7 +378,7 @@ body{font-size:16px;line-height:1.6}
           <div class="rl">Estimativa mês</div>
         </div>
       </div>
-      <div class="calc-cta">O Painel.IA calcula isso automaticamente, todo dia. <a href="#" onclick="abrirModalPlano('fundador');return false;">Testar grátis →</a></div>
+      <div class="calc-cta">O Painel.IA calcula isso automaticamente, todo dia. <a href="#" onclick="abrirModalPlano('fundador');return false;">Testar 24h grátis →</a></div>
     </div>
   </section>
 
@@ -411,7 +416,6 @@ body{font-size:16px;line-height:1.6}
         <div class="era-year">ANOS 1920</div>
         <h3>A caderneta de bolso</h3>
         <p>Taxistas anotavam corridas a lápis. Funcionava — até a chuva, até perder, até a letra que nem você entendia depois.</p>
-        <video class="era-vid" autoplay loop muted playsinline preload="auto" src="/static/landing/era-1920.mp4"></video>
         <div class="era-art"><div class="caderneta">
           terça — 14 corridas<br>
           gasolina ...... 12$000<br>
@@ -424,7 +428,6 @@ body{font-size:16px;line-height:1.6}
         <div class="era-year">ANOS 1960</div>
         <h3>O livro-caixa</h3>
         <p>Colunas de débito e crédito, somadas à mão. Um erro de soma na linha 14 e o mês inteiro fechava errado.</p>
-        <video class="era-vid" autoplay loop muted playsinline preload="auto" src="/static/landing/era-1960.mp4"></video>
         <div class="era-art"><div class="livrocaixa">
           <div class="col"><span>ENTRADAS</span><span>Cr$ 847,00</span></div>
           <div class="col"><span>SAÍDAS</span><span>Cr$ 612,00</span></div>
@@ -436,7 +439,6 @@ body{font-size:16px;line-height:1.6}
         <div class="era-year">ANOS 1990</div>
         <h3>A planilha</h3>
         <p>O Excel prometia resolver tudo. Mas exigia computador, fórmula e disciplina de contador — depois de 12 horas dirigindo.</p>
-        <video class="era-vid" autoplay loop muted playsinline preload="auto" src="/static/landing/era-1990.mp4"></video>
         <div class="era-art"><table class="excel">
           <tr><td class="h">A</td><td class="h">B</td><td class="h">C</td></tr>
           <tr><td>Seg</td><td>R$ 180</td><td>=B2-C2</td></tr>
@@ -448,7 +450,6 @@ body{font-size:16px;line-height:1.6}
         <div class="era-year">ANOS 2010</div>
         <h3>Os apps de planilha</h3>
         <p>A planilha foi para o celular — mas continuou sendo planilha. Vinte toques para registrar um dia. Categorias, formulários, menus. Ninguém aguenta por mais de duas semanas.</p>
-        <video class="era-vid" autoplay loop muted playsinline preload="auto" src="/static/landing/era-2010.mp4"></video>
         <div class="era-art"><div class="appgen">
           <div class="row"><span>Categoria ▾</span><span>obrigatório</span></div>
           <div class="row"><span>Subcategoria ▾</span><span>obrigatório</span></div>
@@ -577,7 +578,7 @@ body{font-size:16px;line-height:1.6}
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">Quanto custa? <span class="arr">+</span></button>
-        <div class="faq-a">Começar é gratuito, sem cartão de crédito. O plano básico tem todas as funcionalidades essenciais. Planos premium com relatórios avançados e histórico ilimitado estão disponíveis por um valor justo — menos que uma corrida por mês.</div>
+        <div class="faq-a">Você começa com 24h grátis, sem cartão de crédito. Depois, o Plano Fundador custa R$ 19/mês com preço travado por 1 ano (vagas limitadas) e o Plano Pro custa R$ 29/mês, sem fidelidade. Cancele quando quiser.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">E se eu trabalhar em mais de uma plataforma? <span class="arr">+</span></button>
@@ -628,8 +629,8 @@ body{font-size:16px;line-height:1.6}
   <div class="sec-eyebrow" style="text-align:center">Chega de dirigir no escuro</div>
   <h2>Quanto sobrou<br>do seu mês passado?</h2>
   <p>Se você precisou pensar, você precisa do Painel.IA.</p>
-  <a href="#" onclick="abrirModalPlano('fundador');return false;" class="btn btn-am btn-hero">Descobrir agora — grátis</a>
-  <div style="margin-top:16px;font-size:12px;color:var(--faint)">Sem cartão · funciona no celular · grátis para começar</div>
+  <a href="#" onclick="abrirModalPlano('fundador');return false;" class="btn btn-am btn-hero">Descobrir agora — 24h grátis</a>
+  <div style="margin-top:16px;font-size:12px;color:var(--faint)">24h grátis, sem cartão · funciona no celular</div>
 </div>
 
 <footer>
@@ -698,15 +699,7 @@ function toggleFaq(btn){
   if(!isOpen)item.classList.add('open');
 }
 
-/* Vídeos das eras */
-document.querySelectorAll('.era-vid').forEach(v=>{v.muted=true;v.defaultMuted=true;v.play().catch(()=>{})});
-const vidObs=new IntersectionObserver(es=>{es.forEach(e=>{
-  const v=e.target;
-  if(e.isIntersecting){v.muted=true;v.play().catch(()=>{});}
-  else{v.pause();}
-})},{threshold:.2});
-document.querySelectorAll('.era-vid').forEach(v=>vidObs.observe(v));
-document.addEventListener('touchstart',()=>{document.querySelectorAll('.era-vid').forEach(v=>{if(v.paused)v.play().catch(()=>{})})},{once:true,passive:true});
+
 
 /* Vagas Fundador ao vivo */
 fetch('/billing/vagas-fundador').then(r=>r.json()).then(d=>{
