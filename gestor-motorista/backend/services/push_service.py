@@ -8,6 +8,8 @@ from core.supabase_client import supabase
 from core.logging import log_info, log_warn, log_erro
 
 def _enviar_push(subscription_info: dict, titulo: str, corpo: str, url: str = "/", tag: str = "painel"):
+    if not VAPID_PRIVATE_KEY or not VAPID_PUBLIC_KEY:
+        return False  # push desativado sem chaves VAPID no ambiente
     try:
         payload = _push_json.dumps({"title": titulo, "body": corpo, "url": url, "tag": tag, "icon": "/static/icon-192.png"})
         webpush(subscription_info=subscription_info, data=payload, vapid_private_key=VAPID_PRIVATE_KEY, vapid_claims={"sub": VAPID_EMAIL})

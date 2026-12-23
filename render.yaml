@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: painel-ia
+    runtime: python
+    plan: free
+    rootDir: gestor-motorista/backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /status
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: MP_ACCESS_TOKEN
+        sync: false
+      - key: ADMIN_TOKEN
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: OPENWEATHER_API_KEY
+        sync: false
+      - key: EVOLUTION_URL
+        sync: false
+      - key: EVOLUTION_KEY
+        sync: false
+      - key: EVOLUTION_INSTANCE
+        sync: false
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_EMAIL
+        sync: false
