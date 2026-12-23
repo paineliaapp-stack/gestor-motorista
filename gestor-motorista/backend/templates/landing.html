@@ -3,855 +3,424 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Painel.IA — Fala quanto fez. O app pensa o resto.</title>
-<meta name="description" content="O gestor financeiro com IA para motoristas de aplicativo. Registre falando, veja quanto sobra, nunca mais atrase a semanal do carro.">
-<meta property="og:title" content="Painel.IA — Fala quanto fez. O app pensa o resto.">
-<meta property="og:description" content="Gestor financeiro com IA para motoristas e motoboys: registre falando, veja o lucro real e nunca atrase a semanal.">
+<title>Painel.IA — Você fez R$ 400. Quanto sobrou?</title>
+<meta name="description" content="Motorista e motoboy: descubra quanto sobra de verdade depois do combustível, da semanal e das contas. Meta do dia, diagnóstico e lucro real. Teste 24h grátis, sem cartão.">
+<meta property="og:title" content="Painel.IA — Você fez R$ 400. Quanto sobrou?">
+<meta property="og:description" content="O gestor financeiro do motorista e do motoboy: lucro real, meta do dia e contas programadas. 24h grátis, sem cartão.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://painel-ia-f357.onrender.com/landing">
 <link rel="canonical" href="https://painel-ia-f357.onrender.com/landing">
-<meta name="theme-color" content="#07090d">
+<meta name="theme-color" content="#05070a">
 <link rel="icon" href="/static/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#07090d; --card:#0e1117; --line:rgba(255,255,255,.08);
-  --tx:#f3f4f6; --muted:rgba(243,244,246,.55); --faint:rgba(243,244,246,.3);
-  --amarelo:#F0B429; --verde:#00D897; --roxo:#6366f1; --vermelho:#ff4560;
-}
+:root{--bg:#05070a;--card:#0d1117;--glass:rgba(255,255,255,.045);--line:rgba(255,255,255,.1);--tx:#f7f8fa;--muted:rgba(247,248,250,.68);--faint:rgba(247,248,250,.45);--am:#F5B81E;--vd:#00D897;--vm:#FF4D5E}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--tx);font-family:'DM Sans',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-::selection{background:rgba(240,180,41,.3)}
-.wrap{max-width:1100px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+body{background:var(--bg);color:var(--tx);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.glow i{position:absolute;border-radius:50%;filter:blur(120px)}
+.glow i:nth-child(1){width:55vw;height:55vw;background:rgba(245,184,30,.13);top:-18%;right:-14%}
+.glow i:nth-child(2){width:45vw;height:45vw;background:rgba(0,216,151,.09);bottom:-20%;left:-14%}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(5,7,10,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:24px;letter-spacing:.4px;color:var(--tx);text-decoration:none}
+.logo-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,#FFD24D,var(--am));display:flex;align-items:center;justify-content:center;color:#111;font-size:21px;box-shadow:0 6px 22px rgba(245,184,30,.35)}
+.logo .ia{color:var(--am)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border:none;border-radius:16px;font-weight:800;cursor:pointer;font-family:'Inter',sans-serif;transition:transform .15s,box-shadow .2s;min-height:56px}
+.btn:active{transform:scale(.98)}
+.btn-am{background:linear-gradient(145deg,#FFD24D,var(--am));color:#111;padding:16px 28px;font-size:16px;box-shadow:0 12px 34px rgba(245,184,30,.32)}
+.btn-am:hover{box-shadow:0 16px 44px rgba(245,184,30,.45)}
+.btn-nav{padding:10px 18px;font-size:14px;min-height:44px;border-radius:12px}
+.btn-ghost{background:var(--glass);border:1px solid var(--line);color:var(--tx);padding:16px 28px;font-size:16px}
+.btn:focus-visible,a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--am);outline-offset:3px}
 
-.road{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.6}
-.road span{position:absolute;width:40vw;height:40vw;border-radius:50%;filter:blur(110px)}
-.road span:nth-child(1){background:rgba(240,180,41,.08);top:-12%;right:-10%}
-.road span:nth-child(2){background:rgba(0,216,151,.07);bottom:-18%;left:-12%}
-.road span:nth-child(3){background:rgba(99,102,241,.06);top:45%;left:35%}
+/* HERO */
+.hero{padding:128px 0 44px;display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--vd);font-weight:800;margin-bottom:20px;background:rgba(0,216,151,.1);border:1px solid rgba(0,216,151,.3);padding:8px 14px;border-radius:999px}
+h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(52px,7.2vw,88px);font-weight:900;line-height:.94;text-transform:uppercase;letter-spacing:.2px;margin-bottom:20px}
+h1 .am{color:var(--am)}
+h1 .risco{position:relative;color:var(--faint)}
+h1 .risco::after{content:'';position:absolute;left:-2%;right:-2%;top:54%;height:.09em;background:var(--vm);border-radius:4px;transform:rotate(-3deg)}
+.hero-sub{font-size:18px;color:var(--muted);max-width:500px;margin-bottom:30px}
+.hero-sub b{color:var(--tx)}
+.hero-cta{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.btn-hero{font-size:17px;padding:18px 34px;border-radius:18px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;color:var(--muted);font-weight:600}
+.trust span::before{content:'✓ ';color:var(--vd);font-weight:900}
 
-nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(16px);background:rgba(7,9,13,.75);border-bottom:1px solid var(--line)}
-.nav-in{max-width:1100px;margin:0 auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:10px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:21px;letter-spacing:.3px}
-.logo-mark{width:34px;height:34px;border-radius:50%;background:var(--amarelo);display:flex;align-items:center;justify-content:center;color:#0a0a0a;font-size:20px;font-weight:900}
-.logo .ia{color:var(--amarelo)}
-.btn{display:inline-block;text-decoration:none;border:none;border-radius:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:transform .15s,box-shadow .2s}
-.btn:active{transform:scale(.97)}
-.btn-am{background:var(--amarelo);color:#0a0a0a;padding:11px 22px;font-size:14px}
-.btn-am:hover{box-shadow:0 8px 30px rgba(240,180,41,.35)}
-.btn-ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--tx);padding:11px 22px;font-size:14px}
+/* PHONE MOCKUP */
+.phone-wrap{position:relative}
+.phone{background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);border-radius:38px;padding:22px 20px 24px;box-shadow:0 50px 110px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.18);max-width:380px;margin:0 auto;backdrop-filter:blur(10px)}
+.phone::before{content:'';display:block;width:96px;height:5px;border-radius:4px;background:rgba(255,255,255,.22);margin:0 auto 18px}
+.ph-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:6px}
+.ph-top b{color:var(--tx)}
+.ph-label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:700}
+.hero-num{font-family:'Barlow Condensed',sans-serif;font-size:84px;font-weight:900;line-height:1;color:var(--vd);margin:2px 0 4px}
+.ph-sub{font-size:14px;color:var(--muted);margin-bottom:18px}
+.ph-sub b{color:var(--tx)}
+.bar{height:12px;background:rgba(255,255,255,.08);border-radius:8px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;width:65%;background:linear-gradient(90deg,var(--am),var(--vd));border-radius:8px}
+.bar-txt{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:18px}
+.ph-rows{display:grid;gap:10px}
+.ph-row{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:14px;padding:13px 16px;font-size:14.5px}
+.ph-row span{color:var(--muted)}
+.ph-row b{font-size:16px}
+.ph-row .neg{color:var(--vm)}
+.ph-row .pos{color:var(--vd)}
+.ph-note{text-align:center;font-size:12px;color:var(--faint);margin-top:16px}
+.chip{position:absolute;background:rgba(13,17,23,.92);border:1px solid rgba(245,184,30,.45);color:var(--tx);font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.55);white-space:nowrap}
+.chip1{top:36px;left:-8px}
+.chip2{bottom:64px;right:-8px;border-color:rgba(0,216,151,.45)}
 
-/* ── HERO ── */
-.hero{padding:140px 0 60px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--verde);font-weight:700;margin-bottom:18px}
-.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--verde);box-shadow:0 0 12px var(--verde);animation:pulse 2s ease infinite}
-@keyframes pulse{50%{opacity:.35}}
-h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(44px,6.4vw,76px);font-weight:900;line-height:.98;letter-spacing:.2px;text-transform:uppercase;margin-bottom:18px}
-h1 .am{color:var(--amarelo)}
-.hero p{font-size:17px;color:var(--muted);line-height:1.65;max-width:460px;margin-bottom:28px}
-.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
-.btn-hero{padding:16px 30px;font-size:15px;border-radius:14px}
-.hero-note{font-size:12.5px;color:var(--faint)}
+/* SECTIONS */
+section{padding:64px 0}
+.sec-tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--am);font-weight:800;margin-bottom:14px}
+h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(38px,5.4vw,58px);font-weight:900;line-height:.98;text-transform:uppercase;margin-bottom:16px}
+h2 .am{color:var(--am)}
+.sec-sub{font-size:17px;color:var(--muted);max-width:620px;margin-bottom:36px}
+.dor{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dor-card{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:28px 24px}
+.dor-card .n{font-family:'Barlow Condensed',sans-serif;font-size:44px;font-weight:900;color:var(--vm);line-height:1;margin-bottom:12px}
+.dor-card h3{font-size:18px;margin-bottom:8px}
+.dor-card p{color:var(--muted);font-size:15px}
 
-.phone{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:18px;box-shadow:0 40px 100px rgba(0,0,0,.6);max-width:380px;margin-left:auto}
-.phone-head{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px}
-.phone-ava{width:36px;height:36px;border-radius:50%;background:var(--roxo);display:flex;align-items:center;justify-content:center;font-size:18px}
-.phone-head b{font-size:14px}
-.phone-head .on{font-size:11px;color:var(--verde)}
-.msgs{display:flex;flex-direction:column;gap:10px;min-height:230px}
-.msg{max-width:85%;padding:11px 14px;border-radius:14px;font-size:13.5px;line-height:1.5;opacity:0;transform:translateY(10px);animation:msgIn .5s ease forwards}
-.m-user{align-self:flex-end;background:var(--roxo);color:#fff;border-bottom-right-radius:4px}
-.m-bot{align-self:flex-start;background:rgba(0,216,151,.1);border:1px solid rgba(0,216,151,.25);border-bottom-left-radius:4px}
-@keyframes msgIn{to{opacity:1;transform:none}}
-.phone-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.ps{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
-.ps .v{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800}
-.ps .l{font-size:9.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.4px}
+/* CALC */
+.calc{background:linear-gradient(160deg,rgba(245,184,30,.09),rgba(255,255,255,.03));border:1px solid rgba(245,184,30,.35);border-radius:28px;padding:36px}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0}
+.calc-field label{display:block;font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:8px}
+.calc-field input{width:100%;background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:14px;padding:15px 16px;color:var(--tx);font-size:17px;font-family:'Inter',sans-serif;min-height:56px}
+.calc-field input:focus{border-color:var(--am);outline:none}
+.calc-hero{text-align:center;background:rgba(0,0,0,.38);border:1px solid rgba(0,216,151,.35);border-radius:20px;padding:26px 18px;margin-bottom:14px}
+.calc-hero .l{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.calc-hero .v{font-family:'Barlow Condensed',sans-serif;font-size:72px;font-weight:900;color:var(--vd);line-height:1.05}
+.calc-rows{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.calc-r{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:16px;padding:16px 10px;text-align:center}
+.calc-r .rv{font-family:'Barlow Condensed',sans-serif;font-size:27px;font-weight:900;white-space:nowrap}
+.calc-r .rl{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.05em;margin-top:3px;font-weight:700}
+.calc-cta{margin-top:24px;text-align:center;font-size:15.5px;color:var(--muted)}
+.calc-cta a{color:var(--am);font-weight:800;text-decoration:none}
 
-/* ── PLATAFORMAS ── */
-.plats{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px;justify-content:center}
-.plat{background:var(--card);border:1px solid var(--line);border-radius:100px;padding:9px 18px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px}
+/* PASSOS */
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.passo{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:28px 24px}
+.passo .num{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#FFD24D,var(--am));color:#111;font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.passo h3{font-size:19px;margin-bottom:8px}
+.passo p{color:var(--muted);font-size:15px}
+.fala{margin-top:16px;background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px;color:var(--muted)}
+.fala b{color:var(--tx)}
 
-/* ── CALCULADORA ── */
-.calc-box{background:var(--card);border:1px solid rgba(240,180,41,.3);border-radius:22px;padding:36px;margin-top:60px;position:relative;overflow:hidden}
-.calc-box::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(240,180,41,.04),transparent);pointer-events:none}
-.calc-title{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;text-transform:uppercase;margin-bottom:6px}
-.calc-sub{font-size:14px;color:var(--muted);margin-bottom:28px}
-.calc-inputs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
-.calc-field label{display:block;font-size:12px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;font-weight:600}
-.calc-field input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:13px 16px;color:var(--tx);font-size:16px;font-family:'DM Sans',sans-serif;outline:none;transition:border .2s}
-.calc-field input:focus{border-color:rgba(240,180,41,.5)}
-.calc-result{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:4px}
-.calc-r{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
-.calc-r .rv{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:900}
-.calc-r .rl{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
-.calc-r.destaque{border-color:rgba(240,180,41,.4);background:rgba(240,180,41,.06)}
-.calc-r.destaque .rv{color:var(--amarelo)}
-.calc-cta{margin-top:20px;text-align:center;font-size:13px;color:var(--muted)}
-.calc-cta a{color:var(--amarelo);text-decoration:none;font-weight:700}
+/* BENEFÍCIOS */
+.bens{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ben{display:flex;gap:16px;background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:26px 24px}
+.ben .ic{font-size:30px;line-height:1}
+.ben h3{font-size:18px;margin-bottom:6px}
+.ben p{color:var(--muted);font-size:15px}
 
-/* ── ANTES vs DEPOIS ── */
-.avd{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
-.avd-col{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
-.avd-col.depois{border-color:rgba(0,216,151,.3);background:linear-gradient(135deg,rgba(0,216,151,.05),var(--card))}
-.avd-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:8px}
-.avd-label.antes{color:var(--vermelho)}
-.avd-label.depois{color:var(--verde)}
-.avd-item{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px;font-size:14px;color:var(--muted);line-height:1.5}
-.avd-item .ic{font-size:16px;flex-shrink:0;margin-top:1px}
+/* PROVA HONESTA */
+.prova{background:linear-gradient(160deg,rgba(0,216,151,.08),rgba(255,255,255,.02));border:1px solid rgba(0,216,151,.3);border-radius:28px;padding:40px 36px;text-align:center}
+.prova h2{margin-bottom:14px}
+.prova p{color:var(--muted);font-size:17px;max-width:560px;margin:0 auto 28px}
+.prova .trust{justify-content:center;font-size:14.5px}
 
-/* ── TIMELINE ── */
-.era-sec{padding:100px 0 60px}
-.sec-eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amarelo);font-weight:700;margin-bottom:14px}
-h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(34px,4.6vw,54px);font-weight:900;text-transform:uppercase;line-height:1;letter-spacing:.2px;margin-bottom:14px}
-.sec-sub{font-size:16px;color:var(--muted);max-width:540px;line-height:1.6}
-.timeline{position:relative;margin-top:70px;padding-left:34px}
-.timeline::before{content:'';position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,rgba(255,255,255,.12) 0%,var(--amarelo) 85%,var(--verde) 100%)}
-.era{position:relative;margin-bottom:64px;opacity:0;transform:translateX(-18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.era.visible{opacity:1;transform:none}
-.era::before{content:'';position:absolute;left:-31px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid rgba(255,255,255,.3)}
-.era.last::before{background:var(--verde);border-color:var(--verde);box-shadow:0 0 18px rgba(0,216,151,.7)}
-.era-year{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;letter-spacing:.18em;color:var(--faint);margin-bottom:8px}
-.era.last .era-year{color:var(--verde)}
-.era h3{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:800;text-transform:uppercase;margin-bottom:8px}
-.era p{font-size:14.5px;color:var(--muted);line-height:1.65;max-width:520px}
-.era-vid{width:100%;max-width:420px;border-radius:14px;border:1px solid var(--line);display:block;margin-top:16px;aspect-ratio:16/9;object-fit:cover;background:#0a0d12}
-.era-art{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--card);max-width:420px}
-.caderneta{font-family:'Caveat',cursive;font-size:19px;line-height:1.7;color:rgba(243,244,246,.7);transform:rotate(-.6deg)}
-.caderneta .riscado{text-decoration:line-through;color:var(--faint)}
-.livrocaixa{font-family:monospace;font-size:12px;line-height:2;color:rgba(243,244,246,.65)}
-.livrocaixa .col{display:flex;justify-content:space-between;border-bottom:1px dotted rgba(255,255,255,.12)}
-.excel{font-family:monospace;font-size:11px;border-collapse:collapse;width:100%}
-.excel td{border:1px solid rgba(255,255,255,.14);padding:5px 8px;color:rgba(243,244,246,.65)}
-.excel .h{background:rgba(255,255,255,.06);font-weight:700;color:rgba(243,244,246,.8)}
-.excel .err{color:var(--vermelho);font-weight:700}
-.appgen{display:flex;flex-direction:column;gap:7px}
-.appgen .row{display:flex;justify-content:space-between;font-size:12.5px;color:rgba(243,244,246,.6);background:rgba(255,255,255,.04);border-radius:8px;padding:8px 12px}
-.appgen .plus{text-align:center;font-size:11px;color:var(--faint);padding-top:4px}
-.era-ia{border-color:rgba(0,216,151,.4);background:linear-gradient(135deg,rgba(0,216,151,.08),rgba(0,216,151,.02))}
-.era-ia .chatline{display:flex;gap:8px;align-items:center;font-size:13px}
-.era-ia .bub-u{background:var(--roxo);color:#fff;padding:8px 12px;border-radius:12px;border-bottom-right-radius:3px;margin-left:auto}
-.era-ia .bub-b{background:rgba(0,216,151,.12);border:1px solid rgba(0,216,151,.3);padding:8px 12px;border-radius:12px;border-bottom-left-radius:3px;margin-top:8px}
+/* PLANOS */
+.vagas{max-width:520px;margin:0 auto 34px;text-align:center}
+.vagas .l{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:9px}
+.vagas-bar{height:10px;background:rgba(255,255,255,.08);border-radius:8px;overflow:hidden}
+#vagas-fill{height:100%;width:0;background:linear-gradient(90deg,var(--am),var(--vd));border-radius:8px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+#vagas-num{font-size:14px;color:var(--am);margin-top:9px;font-weight:800}
+.planos{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:820px;margin:0 auto}
+.plano{background:var(--glass);border:1px solid var(--line);border-radius:26px;padding:36px 30px;position:relative}
+.plano.destaque{border:2px solid var(--am);background:linear-gradient(165deg,rgba(245,184,30,.1),rgba(255,255,255,.03));box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.plano .tag{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--am);color:#111;font-size:12px;font-weight:900;letter-spacing:.06em;padding:7px 18px;border-radius:999px;white-space:nowrap}
+.plano h3{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:900;text-transform:uppercase}
+.plano .preco{font-family:'Barlow Condensed',sans-serif;font-size:68px;font-weight:900;line-height:1;margin:14px 0 2px}
+.plano .preco small{font-size:20px;color:var(--muted);font-family:'Inter',sans-serif;font-weight:600}
+.plano .old{color:var(--faint);text-decoration:line-through;font-size:16px;font-weight:700}
+.plano ul{list-style:none;margin:22px 0 28px;display:grid;gap:12px;color:var(--muted);font-size:15.5px}
+.plano ul li::before{content:'✓ ';color:var(--vd);font-weight:900}
+.plano .btn{width:100%}
 
-/* ── FEATURES ── */
-.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
-.feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 24px;position:relative;overflow:hidden}
-.feat::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--fc),transparent);opacity:.6}
-.feat .ic{font-size:26px;margin-bottom:14px}
-.feat h3{font-family:'Barlow Condensed',sans-serif;font-size:21px;font-weight:800;text-transform:uppercase;margin-bottom:8px}
-.feat p{font-size:13.5px;color:var(--muted);line-height:1.65}
-.f1{--fc:var(--roxo)} .f2{--fc:var(--amarelo)} .f3{--fc:var(--verde)}
+/* FAQ */
+.faq{max-width:760px;margin:0 auto}
+.faq-item{border:1px solid var(--line);border-radius:18px;margin-bottom:12px;background:var(--glass);overflow:hidden}
+.faq-q{width:100%;background:none;border:none;color:var(--tx);font-family:'Inter',sans-serif;font-size:16.5px;font-weight:700;text-align:left;padding:20px 22px;cursor:pointer;display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:60px}
+.faq-q .arr{color:var(--am);font-size:22px;font-weight:900;transition:transform .25s}
+.faq-item.open .arr{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 22px 22px;color:var(--muted);font-size:15.5px}
+.faq-item.open .faq-a{display:block}
 
-/* ── NÚMEROS ── */
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:60px}
-.nums div{background:var(--card);padding:28px 16px;text-align:center}
-.nums .n{font-family:'Barlow Condensed',sans-serif;font-size:38px;font-weight:900;color:var(--amarelo)}
-.nums .l{font-size:12px;color:var(--faint);margin-top:4px}
+/* FINAL */
+.final{text-align:center;padding:84px 0 110px}
+.final h2{font-size:clamp(44px,6.4vw,72px)}
+.final p{color:var(--muted);font-size:17px;max-width:520px;margin:0 auto 32px}
+footer{border-top:1px solid var(--line);padding:34px 0 120px;text-align:center;color:var(--faint);font-size:14px}
+footer a{color:var(--muted);text-decoration:none;font-weight:600;margin:0 10px}
 
-/* ── COMPARATIVO ── */
-.comp-table{width:100%;border-collapse:collapse;margin-top:44px;border-radius:16px;overflow:hidden}
-.comp-table th{padding:14px 18px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;background:rgba(255,255,255,.04);text-align:center}
-.comp-table th:first-child{text-align:left}
-.comp-table th.dest{color:var(--amarelo);background:rgba(240,180,41,.08)}
-.comp-table td{padding:13px 18px;font-size:13.5px;border-top:1px solid var(--line);text-align:center;color:var(--muted)}
-.comp-table td:first-child{text-align:left;color:var(--tx);font-weight:500}
-.comp-table td.dest{background:rgba(240,180,41,.04);color:var(--tx);font-weight:600}
-.comp-table .yes{color:var(--verde);font-size:16px}
-.comp-table .no{color:var(--vermelho);font-size:16px}
-
-/* ── DEPOIMENTOS ── */
-.depos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
-.depo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
-.stars{color:var(--amarelo);font-size:14px;margin-bottom:14px;letter-spacing:2px}
-.depo p{font-size:13.5px;color:var(--muted);line-height:1.65;margin-bottom:18px}
-.depo-author{display:flex;align-items:center;gap:12px}
-.depo-av{width:38px;height:38px;border-radius:50%;background:var(--roxo);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0}
-.depo-av.g{background:linear-gradient(135deg,#F0B429,#e08c00)}
-.depo-av.b{background:linear-gradient(135deg,#6366f1,#4f46e5)}
-.depo-av.v{background:linear-gradient(135deg,#00D897,#009966)}
-.depo-name{font-size:13px;font-weight:700}
-.depo-role{font-size:11.5px;color:var(--faint)}
-
-/* ── GARANTIA ── */
-.garantia{border:1px solid rgba(0,216,151,.25);background:linear-gradient(135deg,rgba(0,216,151,.06),rgba(0,216,151,.02));border-radius:18px;padding:30px;margin-top:60px;display:flex;align-items:center;gap:24px}
-.garantia .ic{font-size:44px;flex-shrink:0}
-.garantia h3{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;text-transform:uppercase;margin-bottom:6px}
-.garantia p{font-size:14px;color:var(--muted);line-height:1.6}
-
-/* ── FAQ ── */
-.faq{margin-top:44px}
-.faq-item{border-bottom:1px solid var(--line);overflow:hidden}
-.faq-q{width:100%;background:none;border:none;color:var(--tx);text-align:left;padding:20px 0;font-size:15px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:'DM Sans',sans-serif}
-.faq-q .arr{font-size:18px;color:var(--faint);transition:transform .3s}
-.faq-item.open .faq-q .arr{transform:rotate(45deg);color:var(--amarelo)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease;font-size:14px;color:var(--muted);line-height:1.7}
-.faq-item.open .faq-a{max-height:200px;padding-bottom:18px}
-
-/* ── CTA FINAL ── */
-.final{text-align:center;padding:110px 22px;border-top:1px solid var(--line);position:relative;z-index:1}
-.final h2{margin-bottom:14px}
-.final p{color:var(--muted);margin-bottom:30px;font-size:16px}
-
-
-
-footer{border-top:1px solid var(--line);padding:28px 22px;text-align:center;font-size:12px;color:var(--faint);position:relative;z-index:1}
-
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
-.reveal.visible{opacity:1;transform:none}
-
-/* ── RESPONSIVO ── */
-@media(max-width:760px){
-  .hero{grid-template-columns:1fr;padding:120px 0 40px}
-  .phone{max-width:100%;margin-left:0}
-  .feats{grid-template-columns:1fr}
-  .avd{grid-template-columns:1fr}
-  .depos{grid-template-columns:1fr}
-  .calc-inputs{grid-template-columns:1fr}
-  .calc-result{grid-template-columns:1fr 1fr}
-  .nums{grid-template-columns:1fr}
-  .comp-table{font-size:12px}
-  .float-cta{display:block}
-  .garantia{flex-direction:column;text-align:center}
-}
-
-.btn-am{position:relative;overflow:hidden}
-.btn-am::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);animation:btn-shimmer 3.2s ease-in-out infinite;animation-delay:2s}
-@keyframes btn-shimmer{0%{left:-100%}100%{left:200%}}
-.palavra-destaque{background:linear-gradient(95deg,#F0B429,#00D897,#F0B429);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gflow 4s linear infinite}
-@keyframes gflow{0%{background-position:0% center}100%{background-position:200% center}}
-.timeline .era:nth-of-type(1) .era-vid{filter:sepia(.55) contrast(1.08)}
-.timeline .era:nth-of-type(2) .era-vid{filter:saturate(.7) contrast(1.15)}
-.timeline .era:nth-of-type(3) .era-vid{filter:saturate(.85)}
-.timeline .era:nth-of-type(3) .era-vid{position:relative}
-.road span:nth-child(1){animation:mesh1 22s ease-in-out infinite alternate}
-.road span:nth-child(2){animation:mesh2 27s ease-in-out infinite alternate}
-.road span:nth-child(3){animation:mesh3 19s ease-in-out infinite alternate-reverse}
-@keyframes mesh1{0%{top:-20%;left:-15%}100%{top:8%;left:4%}}
-@keyframes mesh2{0%{top:30%;right:-20%}100%{top:52%;right:-2%}}
-@keyframes mesh3{0%{bottom:-25%;left:20%}100%{bottom:-8%;left:38%}}
-@media(prefers-reduced-motion:reduce){.btn-am::after,.palavra-destaque,.road span{animation:none!important}}
-@media(max-width:560px){.comp-table th,.comp-table td{padding:10px 6px;font-size:11.5px}.comp-table th{font-size:10px;letter-spacing:.02em}}
-</style>
-
-<style id="design-2026-12-23">
-/* Painel.IA — refinamento mobile-first (23/12/2026): legibilidade, toque e hierarquia */
-:root{--muted:rgba(243,244,246,.72);--faint:rgba(243,244,246,.48);--line:rgba(255,255,255,.12)}
-body{font-size:16px;line-height:1.6}
-.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
-.btn:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--amarelo);outline-offset:3px}
-.logo{font-size:24px}.logo-mark{width:38px;height:38px;box-shadow:0 6px 24px rgba(240,180,41,.35)}
-.hero p{font-size:18px}
-.phone,.calc-box,.avd-col,.plat{box-shadow:0 18px 50px rgba(0,0,0,.35)}
-.calc-field input{min-height:52px}
-@media(max-width:760px){
-  .wrap{padding:0 18px}
-  .nav-in{padding:10px 14px;gap:8px}
-  .logo{font-size:20px;gap:8px;white-space:nowrap}.logo-mark{width:34px;height:34px}
-  .nav-in .btn{padding:9px 13px;font-size:13.5px;white-space:nowrap;min-height:44px}
-  .hero{padding:104px 0 36px;gap:30px}
-  h1{font-size:clamp(46px,13vw,64px)}
-  .hero p{font-size:17px;margin-bottom:22px}
-  .hero-ctas{flex-direction:column;align-items:stretch}
-  .btn-hero{width:100%;padding:17px 20px;font-size:16px;border-radius:16px}
-  .hero-note{text-align:center;font-size:13px}
-  .phone{border-radius:22px;padding:16px}
-  .msg{font-size:14.5px}
-  .calc-box{padding:24px 18px;border-radius:20px}
-  .calc-result{grid-template-columns:1fr}
-  .calc-r{padding:16px}.calc-r .rv{font-size:34px}
-  .avd-col{padding:22px 18px}
-  .era-sec{padding:64px 0 40px}
-  .float-cta{padding-bottom:env(safe-area-inset-bottom)}
-}
-</style>
-
-<script>document.documentElement.classList.add("js")</script>
-<style id="conversao-mobile-2026-12-23">
-.reveal,.era{opacity:1;transform:none}
-.js .reveal{opacity:0;transform:translateY(20px)}
-.js .reveal.visible{opacity:1;transform:none}
-.js .era{opacity:0;transform:translateX(-18px)}
-.js .era.visible{opacity:1;transform:none}
-/* Conversão mobile: hierarquia, prova sem inventar, CTA sempre à mão, menos peso visual */
-.hero-trust{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
-.hero-trust span{font-size:12.5px;font-weight:600;color:var(--tx);background:rgba(0,216,151,.09);border:1px solid rgba(0,216,151,.28);border-radius:100px;padding:7px 12px}
-.hero-links{display:flex;gap:18px;flex-wrap:wrap}
-.hero-links a{color:var(--amarelo);font-size:14px;font-weight:700;text-decoration:none;padding:6px 0}
-.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
-.passo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px}
-.passo .num{width:34px;height:34px;border-radius:50%;background:var(--amarelo);color:#0a0a0a;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
-.passo h3{font-family:'Barlow Condensed',sans-serif;font-size:21px;font-weight:800;text-transform:uppercase;margin-bottom:7px}
-.passo p{font-size:14px;color:var(--muted);line-height:1.6}
-.app-show{display:grid;grid-template-columns:.95fr 1.05fr;gap:26px;align-items:center;margin-top:44px}
-.dash{background:linear-gradient(160deg,#10151f,#0b0e14);border:1px solid rgba(240,180,41,.28);border-radius:24px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
-.dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.dash-top b{font-size:14px}.dash-top span{font-size:11px;color:var(--faint)}
-.dash-hero{background:rgba(240,180,41,.08);border:1px solid rgba(240,180,41,.3);border-radius:16px;padding:16px;margin-bottom:12px}
-.dash-hero .l{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
-.dash-hero .v{font-family:'Barlow Condensed',sans-serif;font-size:44px;font-weight:900;line-height:1.05;color:var(--amarelo)}
-.dash-hero .s{font-size:12.5px;color:var(--muted)}
-.bar{height:9px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden;margin:10px 0 6px}
-.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--amarelo),var(--verde))}
-.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.dash-card{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:13px}
-.dash-card .l{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);font-weight:700;margin-bottom:5px}
-.dash-card .v{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;line-height:1.1}
-.dash-card .s{font-size:11.5px;color:var(--muted);line-height:1.45}
-.plat-row{display:flex;align-items:center;gap:10px;font-size:12.5px;margin-top:9px}
-.plat-row b{width:52px;flex-shrink:0}.plat-row .bar{flex:1;margin:0}.plat-row span{width:64px;text-align:right;color:var(--muted)}
-.dash-note{font-size:11px;color:var(--faint);text-align:center;margin-top:12px}
-.perfis{display:grid;grid-template-columns:1fr;gap:14px}
-.perfil{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px}
-.perfil h3{font-family:'Barlow Condensed',sans-serif;font-size:23px;font-weight:800;text-transform:uppercase;margin-bottom:10px}
-.perfil ul{list-style:none}
-.perfil li{font-size:14px;color:var(--muted);line-height:1.55;padding:7px 0 7px 26px;position:relative;border-top:1px solid rgba(255,255,255,.05)}
-.perfil li:first-of-type{border-top:none}
-.perfil li::before{content:'✓';position:absolute;left:2px;color:var(--verde);font-weight:800}
-.perfil li b{color:var(--tx)}
-.confianca{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:36px}
-.conf{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 22px}
-.conf .ic{font-size:26px;margin-bottom:12px}
-.conf h3{font-family:'Barlow Condensed',sans-serif;font-size:21px;font-weight:800;text-transform:uppercase;margin-bottom:7px}
-.conf p{font-size:14px;color:var(--muted);line-height:1.65}
-.conf a{color:var(--amarelo);font-weight:700}
+/* STICKY CTA mobile */
 .sticky-cta{display:none}
-@media(max-width:760px){
-  body{padding-bottom:86px}
-  .road span{filter:blur(70px);animation:none!important}
-  nav{backdrop-filter:blur(10px)}
-  .passos{grid-template-columns:1fr;gap:10px;margin-top:26px}
-  .passo{display:flex;gap:14px;padding:18px}
-  .passo .num{flex-shrink:0;margin-bottom:0}
-  .app-show{grid-template-columns:1fr;gap:18px;margin-top:34px}
-  .confianca{grid-template-columns:1fr;gap:10px}
-  .calc-result{grid-template-columns:1fr 1fr!important}
-  .calc-r.destaque{order:-1;grid-column:1/-1}
-  .calc-r .rv{font-size:27px!important}
-  .sticky-cta{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:90;align-items:center;gap:12px;background:rgba(14,17,23,.94);border:1px solid rgba(240,180,41,.4);border-radius:18px;padding:10px 10px 10px 16px;box-shadow:0 18px 50px rgba(0,0,0,.6);backdrop-filter:blur(12px)}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;padding:112px 0 30px;gap:38px}
+  .dor,.passos{grid-template-columns:1fr}
+  .bens,.planos{grid-template-columns:1fr}
+  .calc{padding:26px 18px}
+  .calc-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .calc-rows{grid-template-columns:1fr 1fr}
+  .calc-r:last-child{grid-column:1/-1}
+  section{padding:48px 0}
+  .prova{padding:34px 22px}
+  .chip1{left:0}.chip2{right:0}
+  .sticky-cta{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:90;align-items:center;gap:12px;background:rgba(10,13,18,.95);border:1px solid rgba(245,184,30,.5);border-radius:20px;padding:10px 10px 10px 18px;box-shadow:0 20px 55px rgba(0,0,0,.65);backdrop-filter:blur(12px)}
   .sticky-cta .t{flex:1;min-width:0}
-  .sticky-cta .t b{display:block;font-size:14.5px;line-height:1.25}
-  .sticky-cta .t span{font-size:12px;color:var(--muted)}
-  .sticky-cta .btn{padding:14px 18px;font-size:15px;border-radius:13px;white-space:nowrap}
+  .sticky-cta .t b{display:block;font-size:15.5px}
+  .sticky-cta .t span{font-size:12.5px;color:var(--muted)}
+  .sticky-cta .btn{padding:14px 24px;min-height:52px;border-radius:14px}
   #modal-checkout{align-items:flex-end!important;padding:0!important}
-  #modal-checkout>div{border-radius:22px 22px 0 0!important;padding:26px 20px calc(22px + env(safe-area-inset-bottom))!important}
-  #modal-email{font-size:16px!important;min-height:52px}
-  #modal-btn{min-height:54px}
+  #modal-checkout>div{border-radius:24px 24px 0 0!important;padding:28px 22px calc(24px + env(safe-area-inset-bottom))!important}
 }
-@media(prefers-reduced-motion:reduce){.msg{animation:none;opacity:1;transform:none}}
+@media(max-width:430px){
+  h1{font-size:56px}
+  .hero-num{font-size:76px}
+  .calc-hero .v{font-size:62px}
+  .calc-grid{grid-template-columns:1fr}
+  .btn-hero{width:100%}
+  .hero-cta{align-items:stretch}
+  .trust{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="road"><span></span><span></span><span></span></div>
+<div class="glow" aria-hidden="true"><i></i><i></i></div>
 
 <nav>
   <div class="nav-in">
-    <div class="logo">
-      <div class="logo-mark">P</div>
-      <span>Painel<span class="ia">.IA</span></span>
-    </div>
-    <div style="display:flex;gap:10px">
-      <a href="/" class="btn btn-ghost">Entrar</a>
-      <a href="#" onclick="abrirModalPlano('fundador');return false;" class="btn btn-am">24h grátis</a>
-    </div>
+    <a class="logo" href="/landing"><span class="logo-mark">P</span>Painel<span class="ia">.IA</span></a>
+    <a href="#" onclick="abrirModalPlano('fundador');return false;" class="btn btn-am btn-nav">24h grátis</a>
   </div>
 </nav>
 
-<div class="wrap">
+<main class="wrap">
   <!-- HERO -->
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Para motorista e motoboy</div>
+      <h1>Você fez <span class="risco">R$ 400</span>.<br>Quanto <span class="am">sobrou?</span></h1>
+      <p class="hero-sub">O app mostra o bruto. O Painel.IA mostra a verdade: <b>quanto sobra depois do combustível, da semanal e das contas</b> — e quanto você precisa fazer hoje pra fechar o mês no azul.</p>
+      <div class="hero-cta">
+        <a href="#" onclick="abrirModalPlano('fundador');return false;" class="btn btn-am btn-hero">Descobrir quanto sobra — 24h grátis</a>
+        <div class="trust"><span>Sem cartão</span><span>Sem baixar app</span><span>Cancele quando quiser</span></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="chip chip1">⛽ Combustível já descontado</div>
+      <div class="phone" role="img" aria-label="Exemplo da tela do Painel.IA mostrando lucro real do dia e meta">
+        <div class="ph-top"><span>Hoje · <b>terça</b></span><span>Meta do dia</span></div>
+        <div class="ph-label">Sobrou de verdade</div>
+        <div class="hero-num">R$ 260</div>
+        <p class="ph-sub">de <b>R$ 400</b> que entraram no app</p>
+        <div class="bar"><i></i></div>
+        <div class="bar-txt"><span>65% da meta</span><span>faltam R$ 140</span></div>
+        <div class="ph-rows">
+          <div class="ph-row"><span>Entradas do dia</span><b class="pos">+ R$ 400</b></div>
+          <div class="ph-row"><span>Combustível</span><b class="neg">− R$ 95</b></div>
+          <div class="ph-row"><span>Semanal do carro</span><b class="neg">− R$ 45</b></div>
+        </div>
+        <p class="ph-note">Tela ilustrativa com valores de exemplo</p>
+      </div>
+      <div class="chip chip2">🎯 Faltam 6 corridas pra meta</div>
+    </div>
+  </header>
+
+  <!-- DOR -->
   <section>
-    <div class="hero">
-      <div>
-        <div class="eyebrow">Motorista de app e motoboy</div>
-        <h1>Fala quanto fez.<br><span class="am">O app pensa</span><br>o resto.</h1>
-        <p>"Fiz 350 na Uber, paguei 90 de gasolina" — pronto, registrado. O Painel.IA mostra seu <b style="color:var(--tx)">lucro real</b>, organiza a semanal e as contas e diz <b style="color:var(--tx)">quanto falta pra meta</b>. Sem planilha, sem anotar no papel.</p>
-        <div class="hero-ctas">
-          <a href="#" onclick="abrirModalPlano('fundador');return false;" class="btn btn-am btn-hero">Testar 24h grátis — sem cartão</a>
-        </div>
-        <div class="hero-trust" aria-label="Condições do teste">
-          <span>✓ 24h grátis</span><span>✓ Sem cartão pra começar</span><span>✓ Sem baixar app</span>
-        </div>
-        <div class="hero-links">
-          <a href="#como-funciona">Ver como funciona ↓</a>
-          <a href="#planos">Ver planos</a>
-        </div>
-      </div>
-      <div>
-        <div class="phone">
-          <div class="phone-head">
-            <div class="phone-ava">🧠</div>
-            <div>
-              <b>Gestor Financeiro</b>
-              <div class="on">● Online · por dentro de tudo</div>
-            </div>
-          </div>
-          <div class="msgs" id="heroMsgs"></div>
-          <div class="phone-stats">
-            <div class="ps"><div class="v" id="st-lucro">R$ 0</div><div class="l">Lucro do dia</div></div>
-            <div class="ps"><div class="v" id="st-meta">0%</div><div class="l">da meta</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- PLATAFORMAS -->
-    <div class="reveal" style="text-align:center;margin-bottom:12px">
-      <div style="font-size:12px;color:var(--faint);text-transform:uppercase;letter-spacing:.12em;font-weight:600;margin-bottom:16px">Funciona com todas as plataformas</div>
-      <div class="plats">
-        <div class="plat">🚗 Uber</div>
-        <div class="plat">🚖 99</div>
-        <div class="plat">🛵 iFood</div>
-        <div class="plat">🛵 Rappi</div>
-        <div class="plat">🚗 InDrive</div>
-        <div class="plat">📦 Loggi</div>
-        <div class="plat">📦 Lalamove</div>
-        <div class="plat">🛵 Qualquer outra</div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- COMO FUNCIONA + O APP -->
-  <section id="como-funciona" style="padding:72px 0 0">
-    <div class="sec-eyebrow">Como funciona</div>
-    <h2>Três passos.<br>Um minuto por dia.</h2>
-    <div class="passos reveal">
-      <div class="passo"><div class="num">1</div><div><h3>Você fala o dia</h3><p>"Fiz 280 na 99, abasteci 80." Por texto ou áudio, do jeito que você fala — sem formulário e sem categoria pra escolher.</p></div></div>
-      <div class="passo"><div class="num">2</div><div><h3>O Gestor organiza</h3><p>Ele separa ganho, combustível, manutenção e contas, por plataforma, e calcula o que sobrou de verdade.</p></div></div>
-      <div class="passo"><div class="num">3</div><div><h3>Você decide com número</h3><p>Quanto falta pra meta, qual plataforma rende mais e o que vence amanhã — antes de virar problema.</p></div></div>
-    </div>
-
-    <div class="app-show">
-      <div class="dash reveal" role="img" aria-label="Exemplo ilustrativo da tela do Painel.IA com lucro do dia, meta, semanal e ganhos por plataforma">
-        <div class="dash-top"><b>🚗 Seu dia no Painel.IA</b><span>hoje</span></div>
-        <div class="dash-hero">
-          <div class="l">Lucro real de hoje</div>
-          <div class="v">R$ 260</div>
-          <div class="s">R$ 350 de corridas − R$ 90 de gasolina</div>
-          <div class="bar"><i style="width:65%"></i></div>
-          <div class="s">65% da meta · faltam <b style="color:var(--tx)">R$ 140</b> pra fechar o dia</div>
-        </div>
-        <div class="dash-grid">
-          <div class="dash-card"><div class="l">Semanal do carro</div><div class="v" style="color:var(--verde)">Em dia ✓</div><div class="s">Vence amanhã — valor já separado no plano</div></div>
-          <div class="dash-card"><div class="l">Contas do mês</div><div class="v">R$ 1.240</div><div class="s">O plano mostra quanto guardar por dia</div></div>
-        </div>
-        <div class="dash-card" style="margin-top:10px">
-          <div class="l">Por plataforma</div>
-          <div class="plat-row"><b>Uber</b><div class="bar"><i style="width:82%"></i></div><span>R$ 350</span></div>
-          <div class="plat-row"><b>99</b><div class="bar"><i style="width:48%;background:var(--roxo)"></i></div><span>R$ 205</span></div>
-          <div class="plat-row"><b>iFood</b><div class="bar"><i style="width:30%;background:var(--vermelho)"></i></div><span>R$ 128</span></div>
-        </div>
-        <div class="dash-note">Tela ilustrativa com valores de exemplo — os seus números aparecem no teste.</div>
-      </div>
-      <div class="perfis">
-        <div class="perfil reveal">
-          <h3>🚗 Pra quem dirige</h3>
-          <ul>
-            <li><b>Semanal e financiamento</b> priorizados no plano, com aviso antes do vencimento</li>
-            <li><b>Combustível e manutenção</b> descontados do bruto: você vê o lucro, não a ilusão</li>
-            <li><b>Meta do dia e do mês</b> com ritmo por hora até o horário que você quer parar</li>
-          </ul>
-        </div>
-        <div class="perfil reveal">
-          <h3>🛵 Pra quem entrega</h3>
-          <ul>
-            <li><b>iFood, Rappi, Loggi</b> e restaurante fixo separados na mesma conta</li>
-            <li><b>Km da moto, EPI e manutenção</b> entram no custo real da entrega</li>
-            <li><b>Fixo + variável</b> somados: sabe quanto o mês realmente rende</li>
-          </ul>
-        </div>
-        <a href="#" onclick="abrirModalPlano('fundador');return false;" class="btn btn-am btn-hero" style="text-align:center">Ver meus números — 24h grátis</a>
-      </div>
+    <div class="sec-tag">A conta que ninguém faz</div>
+    <h2>Rodar muito<br>não é <span class="am">ganhar muito</span></h2>
+    <p class="sec-sub">Você trabalha 10, 12 horas. No fim do mês, o dinheiro sumiu e você não sabe pra onde. Não é falta de corrida. É falta de conta.</p>
+    <div class="dor">
+      <div class="dor-card"><div class="n">−38%</div><h3>O bruto mente</h3><p>Combustível, manutenção, semanal e taxa comem uma fatia enorme do que o app mostra. Sem descontar, você acha que ganhou o que não ganhou.</p></div>
+      <div class="dor-card"><div class="n">?</div><h3>Meta no escuro</h3><p>Quanto você precisa fazer por dia pra pagar as contas e ainda sobrar? Se a resposta é “o máximo que der”, você está rodando sem direção.</p></div>
+      <div class="dor-card"><div class="n">31</div><h3>O mês fecha no vermelho</h3><p>Conta vencendo, semanal atrasada e nada guardado. O problema não aparece no dia 31. Ele nasce em cada dia sem controle.</p></div>
     </div>
   </section>
 
   <!-- CALCULADORA -->
-  <section style="padding:80px 0 0">
-    <div class="sec-eyebrow">Descubra agora</div>
-    <h2>Quanto você realmente<br>está ganhando?</h2>
-    <div class="calc-box reveal">
-      <div class="calc-title">Calculadora de lucro real</div>
-      <div class="calc-sub">Digite seus números da semana passada e veja o que sobrou de verdade</div>
-      <div class="calc-inputs">
-        <div class="calc-field">
-          <label for="cFat">💰 Quanto faturou bruto (R$)</label>
-          <input type="number" inputmode="decimal" id="cFat" placeholder="Ex: 1.200" value="1200" oninput="calcular()">
-        </div>
-        <div class="calc-field">
-          <label for="cComb">⛽ Quanto gastou de combustível (R$)</label>
-          <input type="number" inputmode="decimal" id="cComb" placeholder="Ex: 250" value="250" oninput="calcular()">
-        </div>
-        <div class="calc-field">
-          <label for="cManut">🔧 Manutenção / outros gastos (R$)</label>
-          <input type="number" inputmode="decimal" id="cManut" placeholder="Ex: 80" value="80" oninput="calcular()">
-        </div>
-        <div class="calc-field">
-          <label for="cHoras">⏱️ Quantas horas trabalhou</label>
-          <input type="number" inputmode="decimal" id="cHoras" placeholder="Ex: 40" value="40" oninput="calcular()">
-        </div>
-      </div>
-      <div class="calc-result">
-        <div class="calc-r">
-          <div class="rv" id="rBruto" style="color:var(--muted)">R$ 1.200</div>
-          <div class="rl">Bruto</div>
-        </div>
-        <div class="calc-r">
-          <div class="rv" id="rGastos" style="color:var(--vermelho)">R$ 330</div>
-          <div class="rl">Gastos totais</div>
-        </div>
-        <div class="calc-r destaque">
-          <div class="rv" id="rLucro">R$ 870</div>
-          <div class="rl">Lucro real</div>
-        </div>
-        <div class="calc-r">
-          <div class="rv" id="rPorHora" style="color:var(--verde)">R$ 21,75</div>
-          <div class="rl">Por hora</div>
-        </div>
-        <div class="calc-r">
-          <div class="rv" id="rMargem" style="color:var(--amarelo)">72%</div>
-          <div class="rl">Margem real</div>
-        </div>
-        <div class="calc-r">
-          <div class="rv" id="rMes" style="color:var(--verde)">R$ 3.480</div>
-          <div class="rl">Estimativa mês</div>
-        </div>
-      </div>
-      <div class="calc-cta">O Painel.IA calcula isso automaticamente, todo dia. <a href="#" onclick="abrirModalPlano('fundador');return false;">Testar 24h grátis →</a></div>
-    </div>
-  </section>
-
-  <!-- ANTES vs DEPOIS -->
-  <section style="padding:80px 0 0">
-    <div class="sec-eyebrow">A diferença na prática</div>
-    <h2>Antes vs Depois.</h2>
-    <div class="avd reveal">
-      <div class="avd-col">
-        <div class="avd-label antes">😩 Sem Painel.IA</div>
-        <div class="avd-item"><span class="ic">⏰</span><span><b>Não sabe quanto sobrou</b> — no fim do mês só tinha a sensação de que trabalhou muito e não ficou nada.</span></div>
-        <div class="avd-item"><span class="ic">😰</span><span><b>Semanal atrasada de surpresa</b> — sem controle do vencimento, o carro vai para o pátio.</span></div>
-        <div class="avd-item"><span class="ic">📉</span><span><b>Trabalha no escuro</b> — não sabe qual plataforma paga mais, qual horário vale a pena.</span></div>
-        <div class="avd-item"><span class="ic">💸</span><span><b>Combustível come tudo</b> — sem ver o gasto real, acha que está ganhando mais do que está.</span></div>
-        <div class="avd-item"><span class="ic">📋</span><span><b>Planilha que ninguém preenche</b> — começa na segunda, abandona na quarta.</span></div>
-      </div>
-      <div class="avd-col depois">
-        <div class="avd-label depois">🚀 Com Painel.IA</div>
-        <div class="avd-item"><span class="ic">⚡</span><span><b>Fala uma frase, tá registrado</b> — "fiz 280 na 99 hoje, abasteci 80" — pronto.</span></div>
-        <div class="avd-item"><span class="ic">🛡️</span><span><b>Semanal sempre em dia</b> — o app avisa antes, não depois. Nunca mais surpresa.</span></div>
-        <div class="avd-item"><span class="ic">📊</span><span><b>Sabe exatamente o que rende</b> — compara plataformas, horários, dias da semana.</span></div>
-        <div class="avd-item"><span class="ic">💰</span><span><b>Vê o lucro real, não o bruto</b> — depois de combustível, manutenção e contas.</span></div>
-        <div class="avd-item"><span class="ic">🎯</span><span><b>Meta que fecha o mês</b> — sabe exatamente quantas corridas faltam para bater.</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TIMELINE -->
-  <section class="era-sec">
-    <div class="sec-eyebrow">Um século de controle financeiro</div>
-    <h2>De 1920 até hoje,<br>o motorista anotava sozinho.</h2>
-    <p class="sec-sub">Cada geração teve sua ferramenta. Todas exigiam a mesma coisa: o seu tempo no fim de um dia exausto.</p>
-    <div class="timeline">
-      <div class="era">
-        <div class="era-year">ANOS 1920</div>
-        <h3>A caderneta de bolso</h3>
-        <p>Taxistas anotavam corridas a lápis. Funcionava — até a chuva, até perder, até a letra que nem você entendia depois.</p>
-        <div class="era-art"><div class="caderneta">
-          terça — 14 corridas<br>
-          gasolina ...... 12$000<br>
-          almoço 3$500 <span class="riscado">4$000</span><br>
-          sobrou ........ ???
-        </div></div>
-      </div>
-
-      <div class="era">
-        <div class="era-year">ANOS 1960</div>
-        <h3>O livro-caixa</h3>
-        <p>Colunas de débito e crédito, somadas à mão. Um erro de soma na linha 14 e o mês inteiro fechava errado.</p>
-        <div class="era-art"><div class="livrocaixa">
-          <div class="col"><span>ENTRADAS</span><span>Cr$ 847,00</span></div>
-          <div class="col"><span>SAÍDAS</span><span>Cr$ 612,00</span></div>
-          <div class="col"><span>SALDO</span><span>Cr$ 235,00 ✏️</span></div>
-        </div></div>
-      </div>
-
-      <div class="era">
-        <div class="era-year">ANOS 1990</div>
-        <h3>A planilha</h3>
-        <p>O Excel prometia resolver tudo. Mas exigia computador, fórmula e disciplina de contador — depois de 12 horas dirigindo.</p>
-        <div class="era-art"><table class="excel">
-          <tr><td class="h">A</td><td class="h">B</td><td class="h">C</td></tr>
-          <tr><td>Seg</td><td>R$ 180</td><td>=B2-C2</td></tr>
-          <tr><td>Ter</td><td>R$ 240</td><td class="err">#REF!</td></tr>
-        </table></div>
-      </div>
-
-      <div class="era">
-        <div class="era-year">ANOS 2010</div>
-        <h3>Os apps de planilha</h3>
-        <p>A planilha foi para o celular — mas continuou sendo planilha. Vinte toques para registrar um dia. Categorias, formulários, menus. Ninguém aguenta por mais de duas semanas.</p>
-        <div class="era-art"><div class="appgen">
-          <div class="row"><span>Categoria ▾</span><span>obrigatório</span></div>
-          <div class="row"><span>Subcategoria ▾</span><span>obrigatório</span></div>
-          <div class="row"><span>Forma de pagamento ▾</span><span>obrigatório</span></div>
-          <div class="plus">+ 17 campos para preencher…</div>
-        </div></div>
-      </div>
-
-      <div class="era last">
-        <div class="era-year">2026 — PAINEL.IA</div>
-        <h3>Você fala. A IA entende.</h3>
-        <p>Uma frase no fim do dia — por texto ou áudio. O Gestor registra, separa por plataforma, calcula o lucro real e te avisa o que vence amanhã. Cem anos de evolução para devolver seu tempo.</p>
-        <div class="era-art era-ia">
-          <div class="chatline"><div class="bub-u">fiz 350 na uber, paguei 90 de gasolina</div></div>
-          <div class="chatline"><div class="bub-b">Anotei! ✅ Lucro de hoje: <b>R$ 260</b>. Faltam R$ 140 pra meta — no seu ritmo, mais 6 corridas. A semanal do carro vence amanhã, já separei no plano. 💪</div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FEATURES -->
   <section>
-    <div class="sec-eyebrow">O que ele faz por você</div>
-    <h2>Um gestor financeiro<br>no banco do passageiro.</h2>
-    <div class="feats">
-      <div class="feat f1 reveal"><div class="ic">💬</div><h3>Registra falando</h3><p>"Fiz 97 na 99, vendi 20 na lojinha, abasteci 100." O Gestor entende linguagem de motorista — separa ganho, despesa e renda extra sozinho.</p></div>
-      <div class="feat f2 reveal"><div class="ic">🎯</div><h3>Meta que se ajusta</h3><p>Quanto falta hoje, quanto por hora até o horário que VOCÊ escolher parar, e quanto sobra no bolso se bater a meta — depois de pagar todas as contas.</p></div>
-      <div class="feat f3 reveal"><div class="ic">🛡️</div><h3>Protege a semanal</h3><p>O plano financeiro com IA prioriza o que não pode atrasar — semanal do carro, financiamento — e te avisa antes do vencimento, não depois.</p></div>
-      <div class="feat f1 reveal"><div class="ic">🏍️</div><h3>Motoboy também</h3><p>iFood, Rappi, Loggi, restaurante fixo. Controla km da moto, EPI, ganho fixo mais variável. Feito para quem faz entrega também.</p></div>
-      <div class="feat f2 reveal"><div class="ic">🌦️</div><h3>Previsão do tempo</h3><p>Vai chover amanhã? O app já sabe. Para motorista, chuva rende mais. Para motoboy, chuva é risco. A IA avisa diferente para cada um.</p></div>
-      <div class="feat f3 reveal"><div class="ic">📊</div><h3>Relatório fiscal</h3><p>Exporta seus ganhos organizados por plataforma e mês. Para declarar imposto ou comprovar renda sem precisar de contador.</p></div>
-    </div>
-
-    <div class="nums reveal">
-      <div><div class="n">10s</div><div class="l">para registrar o dia inteiro</div></div>
-      <div><div class="n">24h</div><div class="l">Gestor disponível no chat</div></div>
-      <div><div class="n">R$ 0</div><div class="l">para começar — sem cartão</div></div>
-    </div>
-  </section>
-
-  <!-- COMPARATIVO -->
-  <section style="padding:80px 0 0">
-    <div class="sec-eyebrow">Por que Painel.IA?</div>
-    <h2>A comparação honesta.</h2>
-    <div class="reveal" style="overflow-x:auto">
-      <table class="comp-table">
-        <thead>
-          <tr>
-            <th>Critério</th>
-            <th class="dest">Painel.IA</th>
-            <th>Planilha</th>
-            <th>Anotar no papel</th>
-            <th>App genérico</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Registra por voz</td><td class="dest"><span class="yes">✓</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td></tr>
-          <tr><td>Entende linguagem de motorista</td><td class="dest"><span class="yes">✓</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td></tr>
-          <tr><td>Calcula lucro real automaticamente</td><td class="dest"><span class="yes">✓</span></td><td>Manual</td><td><span class="no">✗</span></td><td>Parcial</td></tr>
-          <tr><td>Avisa vencimento da semanal</td><td class="dest"><span class="yes">✓</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td></tr>
-          <tr><td>Funciona com Uber, 99, iFood...</td><td class="dest"><span class="yes">✓</span></td><td>Depende</td><td><span class="yes">✓</span></td><td>Parcial</td></tr>
-          <tr><td>Previsão do tempo integrada</td><td class="dest"><span class="yes">✓</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td></tr>
-          <tr><td>Custo para começar</td><td class="dest" style="color:var(--verde)">R$ 0</td><td>R$ 0</td><td>R$ 0</td><td>R$ 0–29</td></tr>
-        </tbody>
-      </table>
+    <div class="calc">
+      <div class="sec-tag">Faça a conta agora</div>
+      <h2>Calculadora de <span class="am">lucro real</span></h2>
+      <p class="sec-sub" style="margin-bottom:0">Coloque os números da sua última semana e veja o que sobrou de verdade.</p>
+      <div class="calc-grid">
+        <div class="calc-field"><label for="cFat">Quanto entrou na semana (R$)</label><input type="number" inputmode="decimal" id="cFat" value="1200" oninput="calcular()"></div>
+        <div class="calc-field"><label for="cComb">Combustível na semana (R$)</label><input type="number" inputmode="decimal" id="cComb" value="250" oninput="calcular()"></div>
+        <div class="calc-field"><label for="cManut">Manutenção e outros gastos (R$)</label><input type="number" inputmode="decimal" id="cManut" value="80" oninput="calcular()"></div>
+        <div class="calc-field"><label for="cHoras">Horas trabalhadas na semana</label><input type="number" inputmode="decimal" id="cHoras" value="40" oninput="calcular()"></div>
+      </div>
+      <div class="calc-hero"><div class="l">Sobrou de verdade na semana</div><div class="v" id="rLucro">R$ 870,00</div></div>
+      <div class="calc-rows">
+        <div class="calc-r"><div class="rv" id="rBruto">R$ 1.200</div><div class="rl">Bruto</div></div>
+        <div class="calc-r"><div class="rv" id="rGastos">R$ 330</div><div class="rl">Gastos</div></div>
+        <div class="calc-r"><div class="rv" id="rPorHora">R$ 21,75</div><div class="rl">Por hora</div></div>
+        <div class="calc-r"><div class="rv" id="rMargem">73%</div><div class="rl">Margem</div></div>
+        <div class="calc-r"><div class="rv" id="rMes">R$ 3.767</div><div class="rl">Estimativa no mês</div></div>
+      </div>
+      <p class="calc-cta">O Painel.IA faz essa conta sozinho, todo dia, sem planilha. <a href="#" onclick="abrirModalPlano('fundador');return false;">Testar 24h grátis →</a></p>
     </div>
   </section>
 
-  <!-- CONFIANÇA: só o que dá pra conferir no teste -->
-  <section style="padding:80px 0 0">
-    <div class="sec-eyebrow">Confiança sem letra miúda</div>
-    <h2>Confira você mesmo<br>nas 24h grátis.</h2>
-    <p class="sec-sub">Sem promessa mirabolante: você entra, registra um dia de verdade e vê se o número faz sentido pra sua rotina.</p>
-    <div class="confianca">
-      <div class="conf reveal"><div class="ic">🎁</div><h3>Começa sem cartão</h3><p>As 24h grátis não pedem cartão de crédito. Você só paga se decidir continuar depois do teste.</p></div>
-      <div class="conf reveal"><div class="ic">📱</div><h3>Sem baixar nada</h3><p>Funciona direto no navegador do celular. Se quiser, adiciona na tela inicial como um app — sem loja, sem instalação.</p></div>
-      <div class="conf reveal"><div class="ic">🔒</div><h3>Seus dados são seus</h3><p>Nada é vendido ou compartilhado com terceiros. Você pode exportar seus dados ou deletar a conta quando quiser. Veja os <a href="/static/termos.html">Termos</a> e a <a href="/static/privacidade.html">Privacidade</a>.</p></div>
-      <div class="conf reveal"><div class="ic">↩️</div><h3>Sem fidelidade</h3><p>Nos planos pagos, cancele quando quiser, sem taxa e sem explicação. O preço e as condições estão na seção de planos, sem surpresa.</p></div>
+  <!-- COMO FUNCIONA -->
+  <section>
+    <div class="sec-tag">Sem planilha, sem complicação</div>
+    <h2>Você fala.<br><span class="am">Ele organiza.</span></h2>
+    <p class="sec-sub">Nada de anotar em caderno ou montar tabela no fim do dia. Você registra do jeito que fala com um colega de ponto.</p>
+    <div class="passos">
+      <div class="passo"><div class="num">1</div><h3>Registre falando ou digitando</h3><p>Ganho, combustível, conta paga: você conta e pronto.</p><div class="fala">“<b>Fiz 320 hoje e gastei 80 de gasolina</b>”</div></div>
+      <div class="passo"><div class="num">2</div><h3>Veja o lucro real</h3><p>Ele separa entradas e gastos por plataforma e mostra o que sobrou de verdade, no dia, na semana e no mês.</p></div>
+      <div class="passo"><div class="num">3</div><h3>Bata a meta do dia</h3><p>Com as contas programadas, ele calcula quanto você precisa faturar por dia pra sobrar dinheiro no fim do mês.</p></div>
+    </div>
+  </section>
+
+  <!-- BENEFÍCIOS -->
+  <section>
+    <div class="sec-tag">O que muda na sua rotina</div>
+    <h2>Controle de verdade,<br><span class="am">todo dia</span></h2>
+    <div class="bens">
+      <div class="ben"><div class="ic">🎯</div><div><h3>Meta do dia clara</h3><p>Você acorda sabendo o número que precisa bater — e acompanha quanto falta, corrida a corrida.</p></div></div>
+      <div class="ben"><div class="ic">📅</div><div><h3>Semanal e contas programadas</h3><p>Semanal do carro, aluguel, parcela: tudo com data e valor reservado antes de vencer.</p></div></div>
+      <div class="ben"><div class="ic">📊</div><div><h3>Diagnóstico diário, semanal e mensal</h3><p>Onde o dinheiro está vazando e qual plataforma rende mais por hora pra você.</p></div></div>
+      <div class="ben"><div class="ic">🏍️</div><div><h3>Pra quem dirige e pra quem entrega</h3><p>Carro ou moto, passageiro ou delivery: a conta é a mesma — quanto sobra no seu bolso.</p></div></div>
+    </div>
+  </section>
+
+  <!-- PROVA HONESTA -->
+  <section>
+    <div class="prova">
+      <div class="sec-tag">Sem promessa milagrosa</div>
+      <h2>Confira você mesmo<br>nas <span class="am">24h grátis</span></h2>
+      <p>Não vamos inventar depoimento nem número bonito. Entre, registre um dia real de trabalho e veja a sua conta fechar na tela. Se não fizer sentido, você sai sem pagar nada.</p>
+      <a href="#" onclick="abrirModalPlano('fundador');return false;" class="btn btn-am btn-hero">Começar as 24h grátis</a>
+      <div class="trust" style="margin-top:22px"><span>Sem cartão pra testar</span><span>Seus dados exportáveis</span><span>Sem fidelidade</span></div>
+    </div>
+  </section>
+
+  <!-- PLANOS -->
+  <section id="planos">
+    <div class="sec-tag" style="text-align:center">Depois do teste</div>
+    <h2 style="text-align:center">Menos que <span class="am">uma corrida</span><br>por mês</h2>
+    <p class="sec-sub" style="margin-left:auto;margin-right:auto;text-align:center">Comece com 24h grátis, sem cartão. Fundadores travam o preço por 1 ano.</p>
+    <div class="vagas">
+      <div class="l">Vagas de Fundador restantes</div>
+      <div class="vagas-bar"><div id="vagas-fill"></div></div>
+      <div id="vagas-num">carregando…</div>
+    </div>
+    <div class="planos">
+      <div class="plano destaque">
+        <div class="tag">🔥 FUNDADOR</div>
+        <h3>Fundador</h3>
+        <div><span class="old">R$ 29</span></div>
+        <div class="preco">R$ 19<small>/mês</small></div>
+        <ul>
+          <li>Preço travado por 1 ano</li>
+          <li>Lucro real e meta do dia</li>
+          <li>Contas e semanal programadas</li>
+          <li>Diagnóstico diário, semanal e mensal</li>
+        </ul>
+        <a href="#" onclick="abrirModalPlano('fundador');return false;" class="btn btn-am">Começar com 24h grátis</a>
+      </div>
+      <div class="plano">
+        <h3>Pro</h3>
+        <div><span class="old" style="visibility:hidden">R$ 29</span></div>
+        <div class="preco">R$ 29<small>/mês</small></div>
+        <ul>
+          <li>Tudo do plano Fundador</li>
+          <li>Sem limite de vagas</li>
+          <li>Cancele quando quiser</li>
+          <li>Sem fidelidade</li>
+        </ul>
+        <a href="#" onclick="abrirModalPlano('pro');return false;" class="btn btn-ghost">Começar com 24h grátis</a>
+      </div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section style="padding:80px 0 0">
-    <div class="sec-eyebrow">Dúvidas frequentes</div>
-    <h2>FAQ</h2>
-    <div class="faq reveal">
-      <div class="faq-item">
-        <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Precisa baixar algum app? <span class="arr">+</span></button>
-        <div class="faq-a">Não. O Painel.IA funciona direto no navegador do celular — Chrome, Safari, qualquer um. Você pode adicionar na tela inicial como se fosse um app, mas não precisa passar pela App Store ou Google Play.</div>
-      </div>
-      <div class="faq-item">
-        <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Funciona com iFood, Rappi e motoboy? <span class="arr">+</span></button>
-        <div class="faq-a">Sim. Funciona com Uber, 99, InDrive, iFood, Rappi, Loggi, Lalamove e qualquer outra plataforma. Você fala qual plataforma na mensagem e o Gestor separa automaticamente. Tem perfil específico para motoboy com km da moto, EPI e ganho fixo de restaurante.</div>
-      </div>
-      <div class="faq-item">
-        <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Meus dados ficam seguros? <span class="arr">+</span></button>
-        <div class="faq-a">Seus dados são armazenados com criptografia no Supabase, um banco de dados profissional. Nenhum dado é vendido ou compartilhado com terceiros. Você pode exportar ou deletar sua conta a qualquer momento.</div>
-      </div>
-      <div class="faq-item">
-        <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Quanto custa? <span class="arr">+</span></button>
-        <div class="faq-a">Você começa com 24h grátis, sem cartão de crédito. Depois, o Plano Fundador custa R$ 19/mês com preço travado por 1 ano (vagas limitadas) e o Plano Pro custa R$ 29/mês, sem fidelidade. Cancele quando quiser.</div>
-      </div>
-      <div class="faq-item">
-        <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">E se eu trabalhar em mais de uma plataforma? <span class="arr">+</span></button>
-        <div class="faq-a">Perfeito para isso. Você fala "fiz 180 na Uber e 95 no iFood hoje" e o Gestor separa os dois automaticamente. No relatório você vê qual plataforma está rendendo mais por hora — dado que a maioria dos motoristas nunca teve acesso.</div>
-      </div>
-      <div class="faq-item">
-        <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Posso cancelar quando quiser? <span class="arr">+</span></button>
-        <div class="faq-a">Sim. Sem fidelidade. Cancele a qualquer momento sem taxa e sem explicação. Seus dados ficam disponíveis por 30 dias após o cancelamento para exportar.</div>
-      </div>
+  <section>
+    <div class="sec-tag" style="text-align:center">Perguntas diretas</div>
+    <h2 style="text-align:center;margin-bottom:36px">Antes de <span class="am">entrar</span></h2>
+    <div class="faq">
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Precisa baixar algum app? <span class="arr">+</span></button><div class="faq-a">Não. O Painel.IA abre direto no navegador do celular e você pode salvar o atalho na tela inicial, igual a um app.</div></div>
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Funciona pra motoboy e delivery? <span class="arr">+</span></button><div class="faq-a">Funciona. A lógica é a mesma pra quem dirige e pra quem entrega: entradas, gastos, meta do dia e contas programadas.</div></div>
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Trabalho em mais de uma plataforma. E aí? <span class="arr">+</span></button><div class="faq-a">Você registra por plataforma e o Painel.IA junta tudo, mostrando quanto cada uma rende de verdade por hora.</div></div>
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Quanto custa depois das 24h? <span class="arr">+</span></button><div class="faq-a">O Plano Fundador custa R$ 19/mês com preço travado por 1 ano, enquanto houver vagas. O Plano Pro custa R$ 29/mês. Sem fidelidade: cancele quando quiser.</div></div>
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Meus dados ficam seguros? <span class="arr">+</span></button><div class="faq-a">Seus dados ficam em banco profissional com criptografia, não são vendidos nem compartilhados, e você pode exportar ou deletar sua conta quando quiser.</div></div>
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">E se eu não gostar? <span class="arr">+</span></button><div class="faq-a">As primeiras 24h são grátis e sem cartão. Se não fizer sentido pra você, é só não assinar. Sem cobrança escondida.</div></div>
     </div>
   </section>
-</div>
 
-<!-- CTA FINAL -->
-<section id="planos" style="position:relative;z-index:1">
-  <div class="wrap">
-    <div style="text-align:center">
-      <div class="sec-eyebrow" style="display:inline-block">Planos</div>
-      <h2>Menos que um café por dia.<br>Controle do mês inteiro.</h2>
-      <p class="sec-sub" style="margin:0 auto 36px">Comece com <b style="color:#00D897">24h grátis</b> — sem cartão. Fundadores travam o preço por 1 ano.</p>
-    </div>
-    <div style="max-width:420px;margin:0 auto 36px;text-align:center">
-      <div style="font-size:12px;color:var(--muted);margin-bottom:7px">Vagas de Fundador restantes</div>
-      <div style="height:8px;background:rgba(255,255,255,.07);border-radius:6px;overflow:hidden"><div id="vagas-fill" style="height:100%;width:0;background:linear-gradient(90deg,#F0B429,#00D897);border-radius:6px;transition:width 1.3s cubic-bezier(.2,.8,.2,1)"></div></div>
-      <div id="vagas-num" style="font-size:12px;color:#F0B429;margin-top:7px;font-weight:700">carregando…</div>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;max-width:640px;margin:0 auto">
-      <div style="border:1.5px solid rgba(240,180,41,.55);border-radius:20px;padding:26px 22px;position:relative;background:linear-gradient(135deg,rgba(240,180,41,.08),transparent)">
-        <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#F0B429;color:#000;font-size:10.5px;font-weight:800;padding:4px 14px;border-radius:20px;white-space:nowrap">🔥 FUNDADOR</div>
-        <div style="display:flex;align-items:baseline;gap:8px;margin:8px 0 4px"><span style="font-size:14px;color:var(--faint);text-decoration:line-through">R$29</span><span style="font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:900;color:#F0B429">R$19</span><span style="font-size:13px;color:var(--muted)">/mês</span></div>
-        <div style="font-size:11.5px;color:#00D897;margin-bottom:14px">preço travado por 1 ano</div>
-        <div style="font-size:13px;color:var(--muted);line-height:2">✓ Gestor com IA ilimitado<br>✓ Histórico completo<br>✓ Plano financeiro inteligente<br>✓ Previsão do tempo<br>✓ Modo motoboy<br>✓ Alertas de vencimento</div>
-        <a href="#" onclick="abrirModalPlano('fundador');return false;" class="btn btn-am" style="display:block;text-align:center;margin-top:16px;padding:14px">Começar com 24h grátis</a>
-      </div>
-      <div style="border:1px solid var(--line);border-radius:20px;padding:26px 22px;background:var(--card)">
-        <div style="font-size:15px;font-weight:700;margin-bottom:8px">Pro</div>
-        <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:4px"><span style="font-family:'Barlow Condensed',sans-serif;font-size:34px;font-weight:900">R$29</span><span style="font-size:13px;color:var(--muted)">/mês</span></div>
-        <div style="font-size:11px;color:var(--muted);margin-bottom:14px">sem fidelidade · cancele quando quiser</div>
-        <div style="font-size:13px;color:var(--muted);line-height:2">✓ Gestor com IA ilimitado<br>✓ Histórico completo<br>✓ Plano financeiro inteligente<br>✓ Previsão do tempo<br>✓ Modo motoboy<br>✓ Alertas de vencimento<br>✓ <b style="color:#e2e8f0">Relatório PDF mensal</b><br>✓ <b style="color:#e2e8f0">Exportar dados (Excel/CSV)</b><br>✓ <b style="color:#e2e8f0">Suporte prioritário</b></div>
-        <a href="#" onclick="abrirModalPlano('pro');return false;" class="btn btn-ghost" style="display:block;text-align:center;margin-top:16px;padding:14px">Começar com 24h grátis</a>
-      </div>
-    </div>
-    <div style="text-align:center;font-size:12px;color:var(--faint);margin-top:22px">✅ Comece grátis por 24h, sem cartão · só pague se continuar · cancele quando quiser</div>
-  </div>
-</section>
-
-<div class="final">
-  <div class="sec-eyebrow" style="text-align:center">Chega de dirigir no escuro</div>
-  <h2>Quanto sobrou<br>do seu mês passado?</h2>
-  <p>Se você precisou pensar, você precisa do Painel.IA.</p>
-  <a href="#" onclick="abrirModalPlano('fundador');return false;" class="btn btn-am btn-hero">Descobrir agora — 24h grátis</a>
-  <div style="margin-top:16px;font-size:12px;color:var(--faint)">24h grátis, sem cartão · funciona no celular</div>
-</div>
+  <!-- FINAL -->
+  <section class="final">
+    <h2>Amanhã você vai rodar de novo.<br><span class="am">Vai saber quanto sobrou?</span></h2>
+    <p>Entre agora, registre o dia de hoje e veja a conta que o app de corrida nunca te mostrou.</p>
+    <a href="#" onclick="abrirModalPlano('fundador');return false;" class="btn btn-am btn-hero">Descobrir agora — 24h grátis</a>
+    <div class="trust" style="justify-content:center;margin-top:22px"><span>Sem cartão</span><span>Sem baixar app</span><span>Cancele quando quiser</span></div>
+  </section>
+</main>
 
 <footer>
-  Painel.IA © 2026 · <a href="/static/termos.html" style="color:var(--faint)">Termos</a> · <a href="/static/privacidade.html" style="color:var(--faint)">Privacidade</a>
+  <div class="wrap">
+    <p style="margin-bottom:12px"><b style="color:var(--tx)">Painel.IA</b> — o gestor financeiro do motorista e do motoboy.</p>
+    <a href="/static/termos.html">Termos de uso</a>·<a href="/static/privacidade.html">Privacidade</a>·<a href="/">Entrar no app</a>
+  </div>
 </footer>
 
-
-
-<script>
-/* Conversa do hero */
-const convo=[
-  {t:'u',txt:'fiz 350 na uber, paguei 90 de gasolina'},
-  {t:'b',txt:'Anotei! ✅ R$350 na Uber e R$90 de combustível.'},
-  {t:'u',txt:'quanto falta pra meta?'},
-  {t:'b',txt:'Faltam R$140. No seu ritmo, mais 6 corridas e fecha o dia. 💪'},
-];
-const box=document.getElementById('heroMsgs');
-let ci=0;
-function nextMsg(){
-  if(ci>=convo.length){setTimeout(()=>{box.innerHTML='';ci=0;animStats(0);nextMsg()},6000);return}
-  const m=convo[ci++];
-  const d=document.createElement('div');
-  d.className='msg '+(m.t==='u'?'m-user':'m-bot');
-  d.textContent=m.txt;
-  box.appendChild(d);
-  if(ci===2)animStats(1);
-  setTimeout(nextMsg,1400);
-}
-function animStats(on){
-  const lucro=document.getElementById('st-lucro'),meta=document.getElementById('st-meta');
-  if(!on){lucro.textContent='R$ 0';meta.textContent='0%';return}
-  let v=0;const target=260,iv=setInterval(()=>{
-    v+=13;if(v>=target){v=target;clearInterval(iv)}
-    lucro.textContent='R$ '+v;
-    meta.textContent=Math.round(v/400*100)+'%';
-  },40);
-}
-if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  box.innerHTML=convo.map(m=>'<div class="msg '+(m.t==='u'?'m-user':'m-bot')+'">'+m.txt+'</div>').join('');
-  animStats(1);
-}else{
-  setTimeout(nextMsg,900);
-}
-
-/* Calculadora */
-function fmt(v){return'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
-function calcular(){
-  const fat=parseFloat(document.getElementById('cFat').value)||0;
-  const comb=parseFloat(document.getElementById('cComb').value)||0;
-  const manut=parseFloat(document.getElementById('cManut').value)||0;
-  const horas=parseFloat(document.getElementById('cHoras').value)||1;
-  const gastos=comb+manut;
-  const lucro=fat-gastos;
-  const porHora=lucro/horas;
-  const margem=fat>0?Math.round(lucro/fat*100):0;
-  const mes=lucro*4.33;
-  document.getElementById('rBruto').textContent=fmt(fat);
-  document.getElementById('rGastos').textContent=fmt(gastos);
-  document.getElementById('rLucro').textContent=fmt(lucro);
-  document.getElementById('rPorHora').textContent=fmt(porHora);
-  document.getElementById('rMargem').textContent=margem+'%';
-  document.getElementById('rMes').textContent=fmt(mes);
-}
-calcular();
-
-/* FAQ */
-function toggleFaq(btn){
-  const item=btn.parentElement;
-  const isOpen=item.classList.contains('open');
-  document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-q').setAttribute('aria-expanded','false')});
-  if(!isOpen){item.classList.add('open');btn.setAttribute('aria-expanded','true')}
-}
-
-
-
-/* Vagas Fundador ao vivo — só busca quando a seção de planos se aproxima (economiza rede no celular) */
-let _vagasBuscadas=false;
-function buscarVagas(){
-  if(_vagasBuscadas)return; _vagasBuscadas=true;
-  fetch('/billing/vagas-fundador').then(r=>r.json()).then(d=>{
-  const restantes = d.vagas ?? 50;
-  const usadas = 50 - restantes;
-  const pct = Math.min(100, Math.round(usadas / 50 * 100));
-  if(restantes <= 0){
-    document.getElementById('vagas-num').textContent = '🔴 Sem vagas fundador disponíveis';
-    document.getElementById('vagas-fill').style.background = '#ef4444';
-  } else if(restantes <= 10){
-    document.getElementById('vagas-num').textContent = '🔥 Apenas ' + restantes + ' vagas restantes de 50';
-  } else {
-    document.getElementById('vagas-num').textContent = restantes + ' de 50 vagas disponíveis';
-  }
-  setTimeout(()=>{ document.getElementById('vagas-fill').style.width = pct+'%'; }, 300);
-}).catch(()=>{ document.getElementById('vagas-num').textContent = 'vagas limitadas'; });
-}
-const _obsPlanos=new IntersectionObserver(es=>{if(es[0].isIntersecting){buscarVagas();_obsPlanos.disconnect()}},{rootMargin:'600px'});
-const _secPlanos=document.getElementById('planos');
-if(_secPlanos)_obsPlanos.observe(_secPlanos); else buscarVagas();
-
-/* Reveals */
-const obs=new IntersectionObserver(es=>{es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*60);obs.unobserve(e.target)}})},{threshold:.1});
-document.querySelectorAll('.reveal,.era').forEach(r=>obs.observe(r));
-setTimeout(()=>document.querySelectorAll('.reveal:not(.visible),.era:not(.visible)').forEach(r=>{const b=r.getBoundingClientRect();if(b.top<innerHeight&&b.bottom>0)r.classList.add('visible')}),1800);
-</script>
-
-<!-- CTA fixo (só celular): a ação principal sempre ao alcance do polegar -->
 <div class="sticky-cta">
   <div class="t"><b>Teste 24h grátis</b><span>sem cartão · sem baixar app</span></div>
   <a href="#" onclick="abrirModalPlano('fundador');return false;" class="btn btn-am">Começar</a>
 </div>
+
+<script>
+function fmt(v){return'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fmt0(v){return'R$ '+Math.round(v).toLocaleString('pt-BR')}
+function calcular(){
+  var fat=parseFloat(document.getElementById('cFat').value)||0;
+  var comb=parseFloat(document.getElementById('cComb').value)||0;
+  var manut=parseFloat(document.getElementById('cManut').value)||0;
+  var horas=parseFloat(document.getElementById('cHoras').value)||1;
+  var gastos=comb+manut, lucro=fat-gastos;
+  document.getElementById('rBruto').textContent=fmt0(fat);
+  document.getElementById('rGastos').textContent=fmt0(gastos);
+  document.getElementById('rLucro').textContent=fmt(lucro);
+  document.getElementById('rPorHora').textContent=fmt(lucro/horas);
+  document.getElementById('rMargem').textContent=(fat>0?Math.round(lucro/fat*100):0)+'%';
+  document.getElementById('rMes').textContent=fmt0(lucro*4.33);
+}
+calcular();
+function toggleFaq(btn){
+  var item=btn.parentElement, was=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open');i.querySelector('.faq-q').setAttribute('aria-expanded','false')});
+  if(!was){item.classList.add('open');btn.setAttribute('aria-expanded','true')}
+}
+var _vagasBuscadas=false;
+function buscarVagas(){
+  if(_vagasBuscadas)return;_vagasBuscadas=true;
+  fetch('/billing/vagas-fundador').then(function(r){return r.json()}).then(function(d){
+    var restantes=(d.vagas==null?50:d.vagas);
+    var pct=Math.min(100,Math.round((50-restantes)/50*100));
+    var num=document.getElementById('vagas-num');
+    if(restantes<=0){num.textContent='Sem vagas de Fundador disponíveis';document.getElementById('vagas-fill').style.background='#ef4444';}
+    else if(restantes<=10){num.textContent='🔥 Apenas '+restantes+' vagas restantes de 50';}
+    else{num.textContent=restantes+' de 50 vagas disponíveis';}
+    setTimeout(function(){document.getElementById('vagas-fill').style.width=pct+'%'},300);
+  }).catch(function(){document.getElementById('vagas-num').textContent='vagas limitadas';});
+}
+var _sec=document.getElementById('planos');
+if(_sec&&'IntersectionObserver' in window){
+  var _obs=new IntersectionObserver(function(es){if(es[0].isIntersecting){buscarVagas();_obs.disconnect()}},{rootMargin:'600px'});
+  _obs.observe(_sec);
+}else{buscarVagas();}
+</script>
 
 <!-- ── MODAL CHECKOUT ───────────────────────────────────────────────── -->
 <div id="modal-checkout" role="dialog" aria-modal="true" aria-label="Começar o teste grátis" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:1000;align-items:center;justify-content:center;padding:20px">
