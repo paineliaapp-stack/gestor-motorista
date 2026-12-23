@@ -191,9 +191,81 @@ footer a{color:var(--muted);text-decoration:none;font-weight:600;margin:0 10px}
   .trust{justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* ── MOTION (especialista em vídeos, 23/12/2026) ── */
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--am),var(--vd));width:0;z-index:200}
+.glow i{animation:drift 16s ease-in-out infinite alternate}
+.glow i:nth-child(2){animation-duration:20s;animation-direction:alternate-reverse}
+@keyframes drift{to{transform:translate(-40px,50px) scale(1.12)}}
+body.motion-on .rv{opacity:0;transform:translateY(26px);transition:opacity .65s,transform .65s cubic-bezier(.2,1,.3,1)}
+body.motion-on .rv.on{opacity:1;transform:none}
+.d1{transition-delay:.1s!important}.d2{transition-delay:.2s!important}.d3{transition-delay:.3s!important}
+/* tipografia cinética */
+body.motion-on .k .w{display:inline-block;opacity:0;transform:translateY(18px);filter:blur(7px);transition:.5s cubic-bezier(.2,1.3,.4,1)}
+body.motion-on .k.on .w{opacity:1;transform:none;filter:none}
+/* celular hero em loop */
+.phone{position:relative;overflow:hidden;transition:transform .9s cubic-bezier(.2,1,.3,1)}
+body.motion-on .phone{transform:perspective(900px) rotateX(3deg) translateY(10px)}
+body.motion-on .phone.on{transform:perspective(900px) rotateX(0) translateY(0)}
+.phone .shine{position:absolute;top:0;bottom:0;width:42%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.10),transparent);transform:skewX(-18deg);pointer-events:none;z-index:2}
+.phone.on .shine{animation:sh 6.5s ease-in-out infinite}
+@keyframes sh{0%,55%{left:-60%}80%,100%{left:130%}}
+h1 .risco::after{transform:rotate(-3deg) scaleX(0);transform-origin:left;transition:transform .45s .35s cubic-bezier(.7,0,.2,1)}
+body.motion-on h1.on .risco::after,body:not(.motion-on) h1 .risco::after{transform:rotate(-3deg) scaleX(1)}
+.chip{animation:bob 3.2s ease-in-out infinite}
+.chip2{animation-delay:1.2s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
+body.motion-on .ph-row{opacity:0}
+.phone.on .ph-row{animation:drop .55s cubic-bezier(.2,1.4,.4,1) both}
+.phone.on .ph-row:nth-child(1){animation-delay:.55s}.phone.on .ph-row:nth-child(2){animation-delay:.73s}.phone.on .ph-row:nth-child(3){animation-delay:.91s}
+@keyframes drop{0%{opacity:0;transform:translateY(-16px) scale(1.04)}62%{opacity:1;transform:translateY(3px) scale(.98,1.03)}100%{opacity:1;transform:none}}
+.bar i{position:relative;overflow:hidden;transition:width 1.15s cubic-bezier(.6,0,.2,1)}
+.bar i::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:flow 1.6s linear infinite}
+@keyframes flow{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.btn-am{animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 12px 34px rgba(245,184,30,.32)}50%{box-shadow:0 12px 34px rgba(245,184,30,.32),0 0 0 8px rgba(245,184,30,.14)}}
+/* faixa correndo */
+.marquee{overflow:hidden;border-block:1px solid var(--line);margin:8px 0 0;padding:13px 0;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee div{display:inline-block;animation:mq 24s linear infinite;font-weight:800;color:var(--muted);font-size:15px}
+.marquee b{color:var(--vd)}@keyframes mq{to{transform:translateX(-50%)}}
+/* ícones e passos */
+.ben .ic{display:inline-block}
+body.motion-on .ben.on .ic{animation:bob 2.4s ease-in-out infinite}
+body.motion-on .passo.on .num{animation:popn .6s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes popn{0%{transform:scale(0)}100%{transform:scale(1)}}
+/* demo: fala digitando + diagnóstico */
+.demo{max-width:380px;margin:0 auto 28px}
+.say{background:rgba(27,42,31,.85);border:1px solid rgba(0,216,151,.35);border-radius:16px 16px 16px 4px;padding:13px 15px;font-size:15.5px;min-height:52px;margin:14px 0}
+.caret::after{content:'▍';color:var(--vd);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.diag{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.diag div{background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:14px;padding:11px 6px;text-align:center}
+body.motion-on .diag div{opacity:0}
+.phone.on .diag div{animation:morph .6s cubic-bezier(.2,1.35,.4,1) both}
+.phone.on .diag div:nth-child(2){animation-delay:.25s}.phone.on .diag div:nth-child(3){animation-delay:.5s}
+@keyframes morph{0%{opacity:0;transform:translateY(18px) scale(.92)}62%{opacity:1;transform:translateY(-3px) scale(1.025)}100%{opacity:1;transform:none}}
+.diag b{display:block;font-size:17px;color:var(--vd)}
+.diag small{color:var(--faint);font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+/* calculadora viva */
+.calc-hero .v{transition:transform .25s}
+.calc-hero.pulse .v{transform:scale(1.045)}
+/* faq suave */
+.faq-a{animation:fadein .4s}
+@keyframes fadein{from{opacity:0;transform:translateY(-6px)}}
+/* sticky entra/sai */
+@media(max-width:860px){
+ body.motion-on .sticky-cta{transform:translateY(110px);transition:transform .5s cubic-bezier(.2,1,.3,1)}
+ body.motion-on .sticky-cta.show{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ body.motion-on .rv,body.motion-on .k .w,body.motion-on .ph-row,body.motion-on .diag div{opacity:1!important;transform:none!important;filter:none!important}
+ .marquee div,.chip,.btn-am,.glow i{animation:none!important}
+ body.motion-on .sticky-cta{transform:none}
+}
 </style>
 </head>
 <body>
+<div id="progress" aria-hidden="true"></div>
 <div class="glow" aria-hidden="true"><i></i><i></i></div>
 
 <nav>
@@ -207,23 +279,24 @@ footer a{color:var(--muted);text-decoration:none;font-weight:600;margin:0 10px}
   <!-- HERO -->
   <header class="hero">
     <div>
-      <div class="eyebrow">Para motorista e motoboy</div>
-      <h1>Você fez <span class="risco">R$ 400</span>.<br>Quanto <span class="am">sobrou?</span></h1>
-      <p class="hero-sub">O app mostra o bruto. O Painel.IA mostra a verdade: <b>quanto sobra depois do combustível, da semanal e das contas</b> — e quanto você precisa fazer hoje pra fechar o mês no azul.</p>
-      <div class="hero-cta">
+      <div class="eyebrow rv">Para motorista e motoboy</div>
+      <h1 class="k"><span class="w">Você</span> <span class="w">fez</span> <span class="w risco">R$ 400</span>.<br><span class="w">Quanto</span> <span class="w am">sobrou?</span></h1>
+      <p class="hero-sub rv">O app mostra o bruto. O Painel.IA mostra a verdade: <b>quanto sobra depois do combustível, da semanal e das contas</b> — e quanto você precisa fazer hoje pra fechar o mês no azul.</p>
+      <div class="hero-cta rv">
         <a href="#" onclick="abrirModalPlano('fundador');return false;" class="btn btn-am btn-hero">Descobrir quanto sobra — 24h grátis</a>
         <div class="trust"><span>Sem cartão</span><span>Sem baixar app</span><span>Cancele quando quiser</span></div>
       </div>
     </div>
     <div class="phone-wrap">
       <div class="chip chip1">⛽ Combustível já descontado</div>
-      <div class="phone" role="img" aria-label="Exemplo da tela do Painel.IA mostrando lucro real do dia e meta">
+      <div class="phone" data-hero role="img" aria-label="Exemplo da tela do Painel.IA mostrando lucro real do dia e meta">
+        <div class="shine" aria-hidden="true"></div>
         <div class="ph-top"><span>Hoje · <b>terça</b></span><span>Meta do dia</span></div>
         <div class="ph-label">Sobrou de verdade</div>
-        <div class="hero-num">R$ 260</div>
+        <div class="hero-num" data-lucro>R$ 260</div>
         <p class="ph-sub">de <b>R$ 400</b> que entraram no app</p>
-        <div class="bar"><i></i></div>
-        <div class="bar-txt"><span>65% da meta</span><span>faltam R$ 140</span></div>
+        <div class="bar"><i data-bar style="width:65%"></i></div>
+        <div class="bar-txt"><span><span data-pct>65%</span> da meta</span><span>faltam R$ 140</span></div>
         <div class="ph-rows">
           <div class="ph-row"><span>Entradas do dia</span><b class="pos">+ R$ 400</b></div>
           <div class="ph-row"><span>Combustível</span><b class="neg">− R$ 95</b></div>
@@ -234,25 +307,26 @@ footer a{color:var(--muted);text-decoration:none;font-weight:600;margin:0 10px}
       <div class="chip chip2">🎯 Faltam 6 corridas pra meta</div>
     </div>
   </header>
+  <div class="marquee" aria-hidden="true"><div>Lucro real <b>•</b> Meta do dia <b>•</b> Contas programadas <b>•</b> Diagnóstico diário, semanal e mensal <b>•</b> Registre falando <b>•</b>&nbsp;Lucro real <b>•</b> Meta do dia <b>•</b> Contas programadas <b>•</b> Diagnóstico diário, semanal e mensal <b>•</b> Registre falando <b>•</b>&nbsp;</div></div>
 
   <!-- DOR -->
   <section>
-    <div class="sec-tag">A conta que ninguém faz</div>
-    <h2>Rodar muito<br>não é <span class="am">ganhar muito</span></h2>
-    <p class="sec-sub">Você trabalha 10, 12 horas. No fim do mês, o dinheiro sumiu e você não sabe pra onde. Não é falta de corrida. É falta de conta.</p>
+    <div class="sec-tag rv">A conta que ninguém faz</div>
+    <h2 class="k"><span class="w">Rodar</span> <span class="w">muito</span><br><span class="w">não</span> <span class="w">é</span> <span class="w am">ganhar muito</span></h2>
+    <p class="sec-sub rv">Você trabalha 10, 12 horas. No fim do mês, o dinheiro sumiu e você não sabe pra onde. Não é falta de corrida. É falta de conta.</p>
     <div class="dor">
-      <div class="dor-card"><div class="n">−38%</div><h3>O bruto mente</h3><p>Combustível, manutenção, semanal e taxa comem uma fatia enorme do que o app mostra. Sem descontar, você acha que ganhou o que não ganhou.</p></div>
-      <div class="dor-card"><div class="n">?</div><h3>Meta no escuro</h3><p>Quanto você precisa fazer por dia pra pagar as contas e ainda sobrar? Se a resposta é “o máximo que der”, você está rodando sem direção.</p></div>
-      <div class="dor-card"><div class="n">31</div><h3>O mês fecha no vermelho</h3><p>Conta vencendo, semanal atrasada e nada guardado. O problema não aparece no dia 31. Ele nasce em cada dia sem controle.</p></div>
+      <div class="dor-card rv"><div class="n"><span data-count="-38" data-prefix="−" data-suffix="%">−38%</span></div><h3>O bruto mente</h3><p>Combustível, manutenção, semanal e taxa comem uma fatia enorme do que o app mostra. Sem descontar, você acha que ganhou o que não ganhou.</p></div>
+      <div class="dor-card rv d1"><div class="n">?</div><h3>Meta no escuro</h3><p>Quanto você precisa fazer por dia pra pagar as contas e ainda sobrar? Se a resposta é “o máximo que der”, você está rodando sem direção.</p></div>
+      <div class="dor-card rv"><div class="n"><span data-count="31">31</span></div><h3>O mês fecha no vermelho</h3><p>Conta vencendo, semanal atrasada e nada guardado. O problema não aparece no dia 31. Ele nasce em cada dia sem controle.</p></div>
     </div>
   </section>
 
   <!-- CALCULADORA -->
   <section>
-    <div class="calc">
-      <div class="sec-tag">Faça a conta agora</div>
-      <h2>Calculadora de <span class="am">lucro real</span></h2>
-      <p class="sec-sub" style="margin-bottom:0">Coloque os números da sua última semana e veja o que sobrou de verdade.</p>
+    <div class="calc rv">
+      <div class="sec-tag rv">Faça a conta agora</div>
+      <h2 class="k"><span class="w">Calculadora</span> <span class="w">de</span> <span class="w am">lucro real</span></h2>
+      <p class="sec-sub rv" style="margin-bottom:0">Coloque os números da sua última semana e veja o que sobrou de verdade.</p>
       <div class="calc-grid">
         <div class="calc-field"><label for="cFat">Quanto entrou na semana (R$)</label><input type="number" inputmode="decimal" id="cFat" value="1200" oninput="calcular()"></div>
         <div class="calc-field"><label for="cComb">Combustível na semana (R$)</label><input type="number" inputmode="decimal" id="cComb" value="250" oninput="calcular()"></div>
@@ -273,32 +347,41 @@ footer a{color:var(--muted);text-decoration:none;font-weight:600;margin:0 10px}
 
   <!-- COMO FUNCIONA -->
   <section>
-    <div class="sec-tag">Sem planilha, sem complicação</div>
-    <h2>Você fala.<br><span class="am">Ele organiza.</span></h2>
-    <p class="sec-sub">Nada de anotar em caderno ou montar tabela no fim do dia. Você registra do jeito que fala com um colega de ponto.</p>
+    <div class="sec-tag rv">Sem planilha, sem complicação</div>
+    <h2 class="k"><span class="w">Você</span> <span class="w">fala.</span><br><span class="w am">Ele organiza.</span></h2>
+    <p class="sec-sub rv">Nada de anotar em caderno ou montar tabela no fim do dia. Você registra do jeito que fala com um colega de ponto.</p>
+    <div class="phone demo" data-demo role="img" aria-label="Exemplo: registro falando e diagnóstico diário, semanal e mensal">
+      <div class="shine" aria-hidden="true"></div>
+      <div class="ph-top"><span><b>Painel.IA</b></span><span>Registre falando ou digitando</span></div>
+      <div class="say caret" data-type>“Fiz 320 hoje e gastei 80 de gasolina”</div>
+      <div class="diag"><div><small>Hoje</small><b>R$ 240</b></div><div><small>Semana</small><b>R$ 1.180</b></div><div><small>Mês</small><b>R$ 4.720</b></div></div>
+      <div class="bar" style="margin-top:16px"><i data-bar-full style="width:100%"></i></div>
+      <div class="bar-txt"><span>Meta de hoje</span><span>batida ✓</span></div>
+      <p class="ph-note">Valores de exemplo</p>
+    </div>
     <div class="passos">
-      <div class="passo"><div class="num">1</div><h3>Registre falando ou digitando</h3><p>Ganho, combustível, conta paga: você conta e pronto.</p><div class="fala">“<b>Fiz 320 hoje e gastei 80 de gasolina</b>”</div></div>
-      <div class="passo"><div class="num">2</div><h3>Veja o lucro real</h3><p>Ele separa entradas e gastos por plataforma e mostra o que sobrou de verdade, no dia, na semana e no mês.</p></div>
-      <div class="passo"><div class="num">3</div><h3>Bata a meta do dia</h3><p>Com as contas programadas, ele calcula quanto você precisa faturar por dia pra sobrar dinheiro no fim do mês.</p></div>
+      <div class="passo rv"><div class="num">1</div><h3>Registre falando ou digitando</h3><p>Ganho, combustível, conta paga: você conta e pronto.</p><div class="fala">“<b>Fiz 320 hoje e gastei 80 de gasolina</b>”</div></div>
+      <div class="passo rv"><div class="num">2</div><h3>Veja o lucro real</h3><p>Ele separa entradas e gastos por plataforma e mostra o que sobrou de verdade, no dia, na semana e no mês.</p></div>
+      <div class="passo rv"><div class="num">3</div><h3>Bata a meta do dia</h3><p>Com as contas programadas, ele calcula quanto você precisa faturar por dia pra sobrar dinheiro no fim do mês.</p></div>
     </div>
   </section>
 
   <!-- BENEFÍCIOS -->
   <section>
-    <div class="sec-tag">O que muda na sua rotina</div>
+    <div class="sec-tag rv">O que muda na sua rotina</div>
     <h2>Controle de verdade,<br><span class="am">todo dia</span></h2>
     <div class="bens">
-      <div class="ben"><div class="ic">🎯</div><div><h3>Meta do dia clara</h3><p>Você acorda sabendo o número que precisa bater — e acompanha quanto falta, corrida a corrida.</p></div></div>
-      <div class="ben"><div class="ic">📅</div><div><h3>Semanal e contas programadas</h3><p>Semanal do carro, aluguel, parcela: tudo com data e valor reservado antes de vencer.</p></div></div>
-      <div class="ben"><div class="ic">📊</div><div><h3>Diagnóstico diário, semanal e mensal</h3><p>Onde o dinheiro está vazando e qual plataforma rende mais por hora pra você.</p></div></div>
-      <div class="ben"><div class="ic">🏍️</div><div><h3>Pra quem dirige e pra quem entrega</h3><p>Carro ou moto, passageiro ou delivery: a conta é a mesma — quanto sobra no seu bolso.</p></div></div>
+      <div class="ben rv"><div class="ic">🎯</div><div><h3>Meta do dia clara</h3><p>Você acorda sabendo o número que precisa bater — e acompanha quanto falta, corrida a corrida.</p></div></div>
+      <div class="ben rv"><div class="ic">📅</div><div><h3>Semanal e contas programadas</h3><p>Semanal do carro, aluguel, parcela: tudo com data e valor reservado antes de vencer.</p></div></div>
+      <div class="ben rv"><div class="ic">📊</div><div><h3>Diagnóstico diário, semanal e mensal</h3><p>Onde o dinheiro está vazando e qual plataforma rende mais por hora pra você.</p></div></div>
+      <div class="ben rv"><div class="ic">🏍️</div><div><h3>Pra quem dirige e pra quem entrega</h3><p>Carro ou moto, passageiro ou delivery: a conta é a mesma — quanto sobra no seu bolso.</p></div></div>
     </div>
   </section>
 
   <!-- PROVA HONESTA -->
   <section>
-    <div class="prova">
-      <div class="sec-tag">Sem promessa milagrosa</div>
+    <div class="prova rv">
+      <div class="sec-tag rv">Sem promessa milagrosa</div>
       <h2>Confira você mesmo<br>nas <span class="am">24h grátis</span></h2>
       <p>Não vamos inventar depoimento nem número bonito. Entre, registre um dia real de trabalho e veja a sua conta fechar na tela. Se não fizer sentido, você sai sem pagar nada.</p>
       <a href="#" onclick="abrirModalPlano('fundador');return false;" class="btn btn-am btn-hero">Começar as 24h grátis</a>
@@ -308,9 +391,9 @@ footer a{color:var(--muted);text-decoration:none;font-weight:600;margin:0 10px}
 
   <!-- PLANOS -->
   <section id="planos">
-    <div class="sec-tag" style="text-align:center">Depois do teste</div>
+    <div class="sec-tag rv" style="text-align:center">Depois do teste</div>
     <h2 style="text-align:center">Menos que <span class="am">uma corrida</span><br>por mês</h2>
-    <p class="sec-sub" style="margin-left:auto;margin-right:auto;text-align:center">Comece com 24h grátis, sem cartão. Fundadores travam o preço por 1 ano.</p>
+    <p class="sec-sub rv" style="margin-left:auto;margin-right:auto;text-align:center">Comece com 24h grátis, sem cartão. Fundadores travam o preço por 1 ano.</p>
     <div class="vagas">
       <div class="l">Vagas de Fundador restantes</div>
       <div class="vagas-bar"><div id="vagas-fill"></div></div>
@@ -330,7 +413,7 @@ footer a{color:var(--muted);text-decoration:none;font-weight:600;margin:0 10px}
         </ul>
         <a href="#" onclick="abrirModalPlano('fundador');return false;" class="btn btn-am">Começar com 24h grátis</a>
       </div>
-      <div class="plano">
+      <div class="plano rv">
         <h3>Pro</h3>
         <div><span class="old" style="visibility:hidden">R$ 29</span></div>
         <div class="preco">R$ 29<small>/mês</small></div>
@@ -347,15 +430,15 @@ footer a{color:var(--muted);text-decoration:none;font-weight:600;margin:0 10px}
 
   <!-- FAQ -->
   <section>
-    <div class="sec-tag" style="text-align:center">Perguntas diretas</div>
+    <div class="sec-tag rv" style="text-align:center">Perguntas diretas</div>
     <h2 style="text-align:center;margin-bottom:36px">Antes de <span class="am">entrar</span></h2>
     <div class="faq">
-      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Precisa baixar algum app? <span class="arr">+</span></button><div class="faq-a">Não. O Painel.IA abre direto no navegador do celular e você pode salvar o atalho na tela inicial, igual a um app.</div></div>
-      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Funciona pra motoboy e delivery? <span class="arr">+</span></button><div class="faq-a">Funciona. A lógica é a mesma pra quem dirige e pra quem entrega: entradas, gastos, meta do dia e contas programadas.</div></div>
-      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Trabalho em mais de uma plataforma. E aí? <span class="arr">+</span></button><div class="faq-a">Você registra por plataforma e o Painel.IA junta tudo, mostrando quanto cada uma rende de verdade por hora.</div></div>
-      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Quanto custa depois das 24h? <span class="arr">+</span></button><div class="faq-a">O Plano Fundador custa R$ 19/mês com preço travado por 1 ano, enquanto houver vagas. O Plano Pro custa R$ 29/mês. Sem fidelidade: cancele quando quiser.</div></div>
-      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Meus dados ficam seguros? <span class="arr">+</span></button><div class="faq-a">Seus dados ficam em banco profissional com criptografia, não são vendidos nem compartilhados, e você pode exportar ou deletar sua conta quando quiser.</div></div>
-      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">E se eu não gostar? <span class="arr">+</span></button><div class="faq-a">As primeiras 24h são grátis e sem cartão. Se não fizer sentido pra você, é só não assinar. Sem cobrança escondida.</div></div>
+      <div class="faq-item rv"><button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Precisa baixar algum app? <span class="arr">+</span></button><div class="faq-a">Não. O Painel.IA abre direto no navegador do celular e você pode salvar o atalho na tela inicial, igual a um app.</div></div>
+      <div class="faq-item rv"><button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Funciona pra motoboy e delivery? <span class="arr">+</span></button><div class="faq-a">Funciona. A lógica é a mesma pra quem dirige e pra quem entrega: entradas, gastos, meta do dia e contas programadas.</div></div>
+      <div class="faq-item rv"><button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Trabalho em mais de uma plataforma. E aí? <span class="arr">+</span></button><div class="faq-a">Você registra por plataforma e o Painel.IA junta tudo, mostrando quanto cada uma rende de verdade por hora.</div></div>
+      <div class="faq-item rv"><button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Quanto custa depois das 24h? <span class="arr">+</span></button><div class="faq-a">O Plano Fundador custa R$ 19/mês com preço travado por 1 ano, enquanto houver vagas. O Plano Pro custa R$ 29/mês. Sem fidelidade: cancele quando quiser.</div></div>
+      <div class="faq-item rv"><button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Meus dados ficam seguros? <span class="arr">+</span></button><div class="faq-a">Seus dados ficam em banco profissional com criptografia, não são vendidos nem compartilhados, e você pode exportar ou deletar sua conta quando quiser.</div></div>
+      <div class="faq-item rv"><button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">E se eu não gostar? <span class="arr">+</span></button><div class="faq-a">As primeiras 24h são grátis e sem cartão. Se não fizer sentido pra você, é só não assinar. Sem cobrança escondida.</div></div>
     </div>
   </section>
 
@@ -550,5 +633,53 @@ async function irParaCheckout() {
 }
 </script>
 
+
+<script>
+/* Motion da landing (especialista em vídeos): zero biblioteca, pausa fora da tela */
+(function(){"use strict";
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduced||!("IntersectionObserver" in window))return;
+document.body.classList.add("motion-on");
+function count(el,to,ms,pre,suf){if(!el)return;pre=pre||"";suf=suf||"";
+ var t0=null;requestAnimationFrame(function st(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-p,3);
+ el.textContent=pre+Math.round(to*e).toLocaleString("pt-BR")+suf;if(p<1)requestAnimationFrame(st)})}
+document.querySelectorAll(".k").forEach(function(k){k.querySelectorAll(".w").forEach(function(w,i){w.style.transitionDelay=(i*0.09)+"s"})});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
+ e.target.classList.add("on");io.unobserve(e.target);
+ e.target.querySelectorAll("[data-count]").forEach(function(c){count(c,Math.abs(+c.dataset.count),1100,c.dataset.prefix||"",c.dataset.suffix||"")});
+})},{threshold:.15});
+document.querySelectorAll(".rv,.k").forEach(function(el){io.observe(el)});
+/* segurança: nada fica invisível se algo falhar */
+setTimeout(function(){document.querySelectorAll(".rv,.k").forEach(function(el){el.classList.add("on")})},4000);
+function loop(el,fn,every){var t=null;
+ function start(){if(!t){fn();t=setInterval(fn,every)}}
+ function stop(){if(t){clearInterval(t);t=null}}
+ new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?start():stop()})},{threshold:.3}).observe(el);
+ document.addEventListener("visibilitychange",function(){if(document.hidden)stop()})}
+document.querySelectorAll("[data-hero]").forEach(function(ph){
+ loop(ph,function(){ph.classList.remove("on");
+  var n=ph.querySelector("[data-lucro]"),p=ph.querySelector("[data-pct]"),b=ph.querySelector("[data-bar]");
+  if(n)n.textContent="R$ 0";if(p)p.textContent="0%";if(b)b.style.width="0";void ph.offsetWidth;ph.classList.add("on");
+  setTimeout(function(){count(n,260,950,"R$ ")},1250);
+  setTimeout(function(){if(b)b.style.width="65%";count(p,65,1150,"","%")},1850)},6500)});
+document.querySelectorAll("[data-demo]").forEach(function(el){
+ var say=el.querySelector("[data-type]"),full=say.textContent,bar=el.querySelector("[data-bar-full]");
+ loop(el,function(){el.classList.remove("on");if(bar)bar.style.width="0";void el.offsetWidth;el.classList.add("on");
+  say.textContent="“";var i=1;var iv=setInterval(function(){say.textContent=full.slice(0,++i);
+   if(i>=full.length)clearInterval(iv)},42);
+  setTimeout(function(){if(bar)bar.style.width="100%"},1900)},7000)});
+/* calculadora: pulso no resultado ao mudar */
+var hero=document.querySelector(".calc-hero");
+document.querySelectorAll(".calc-field input").forEach(function(inp){
+ inp.addEventListener("input",function(){if(!hero)return;hero.classList.add("pulse");
+  clearTimeout(hero._t);hero._t=setTimeout(function(){hero.classList.remove("pulse")},260)})});
+/* progresso de leitura + CTA fixo entra depois do hero */
+var prog=document.getElementById("progress"),sticky=document.querySelector(".sticky-cta");
+addEventListener("scroll",function(){var h=document.documentElement;
+ var p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);
+ if(prog)prog.style.width=(p*100)+"%";
+ if(sticky)sticky.classList.toggle("show",h.scrollTop>520&&p<0.94)},{passive:true});
+})();
+</script>
 </body>
 </html>
