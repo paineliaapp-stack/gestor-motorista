@@ -9,7 +9,7 @@ from core.logging import log_info, log_erro
 router = APIRouter(prefix="/billing", tags=["billing"])
 
 MP_ACCESS_TOKEN = os.getenv("MP_ACCESS_TOKEN", "")
-APP_URL = os.getenv("APP_URL", "https://gestor-motorista-production.up.railway.app")
+APP_URL = os.getenv("APP_URL", "https://painel-ia-f357.onrender.com")
 
 PLANO_FUNDADOR_PRECO = 1900   # centavos
 PLANO_PRO_PRECO      = 2900

@@ -1197,7 +1197,7 @@ const _supa = supabase.createClient(
 <div class="toast" id="toast"></div>
 
 <script>
-try{Chart.register(ChartDataLabels);}catch(e){}const API='https://gestor-motorista-production.up.railway.app';
+try{Chart.register(ChartDataLabels);}catch(e){}const API=window.location.origin;
 
 // Helper global: fetch autenticado — injeta Bearer token em todas as chamadas ao backend
 let _sessionPromise = null;
@@ -5287,7 +5287,7 @@ async function loginGoogle(){
   await _supa.auth.signInWithOAuth({
     provider:'google',
     options:{
-      redirectTo:'https://gestor-motorista-production.up.railway.app',
+      redirectTo:window.location.origin,
       queryParams:{ prompt:'select_account', access_type:'online' }
     }
   });

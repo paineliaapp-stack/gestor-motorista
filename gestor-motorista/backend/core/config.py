@@ -5,6 +5,7 @@ import os
 
 _ALLOWED_ORIGINS = [
     "https://gestor-motorista-production.up.railway.app",
+    "https://painel-ia-f357.onrender.com",
     "http://localhost:8080",
     "http://localhost:3000",
 ]
